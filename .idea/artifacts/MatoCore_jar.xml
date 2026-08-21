@@ -1,0 +1,8 @@
+<component name="ArtifactManager">
+  <artifact type="jar" name="MatoCore:jar">
+    <output-path>D:/Kebab Tycoon Server/plugins</output-path>
+    <root id="archive" name="MatoCore.jar">
+      <element id="module-output" name="MatoCore" />
+    </root>
+  </artifact>
+</component>

@@ -1,0 +1,8 @@
+name: MatoCore
+version: '1.0-SNAPSHOT'
+
+main: lol.wilkyy.matoCore.MatoCore
+api-version: '26.2'
+load: POSTWORLD
+
+authors: [ wilkyy ]
