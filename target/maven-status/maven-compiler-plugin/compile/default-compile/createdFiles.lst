@@ -1,3 +1,5 @@
 lol\wilkyy\matoCore\utils\MessageUtil.class
+lol\wilkyy\matoCore\commands\GamemodeCommands.class
 lol\wilkyy\matoCore\MatoCore.class
+lol\wilkyy\matoCore\commands\GiveCommand.class
 lol\wilkyy\matoCore\commands\SpeedCommand.class

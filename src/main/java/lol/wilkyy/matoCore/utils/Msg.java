@@ -1,0 +1,77 @@
+package lol.wilkyy.matoCore.utils;
+
+import lol.wilkyy.matoCore.utils.MatopyllyCues.Cue;
+import net.kyori.adventure.audience.Audience;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.minimessage.MiniMessage;
+import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
+import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
+import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
+import org.bukkit.plugin.java.JavaPlugin;
+
+import java.util.Map;
+import java.util.UUID;
+
+/** Sends the texts of config.yml, each with its Matopylly sound cue. */
+public final class Msg {
+
+    private static final MatopyllyCuePlayer CUES = new MatopyllyCuePlayer(MatopyllyCues.PROJECT_VOICE);
+    /** Our own lines. The others get their cue from the design language, by key or by status glyph. */
+    private static final Map<String, Cue> OWN_CUES = Map.of(
+            "fly-on", MatopyllyCues.TOGGLE_ON,
+            "fly-off", MatopyllyCues.TOGGLE_OFF,
+            "god-on", MatopyllyCues.TOGGLE_ON,
+            "god-off", MatopyllyCues.TOGGLE_OFF,
+            "heal", MatopyllyCues.HEAL,
+            "tphere-target", MatopyllyCues.TELEPORT,
+            "back", MatopyllyCues.TELEPORT);
+
+    private static JavaPlugin plugin;
+
+    private Msg() {
+    }
+
+    public static void start(JavaPlugin owner) {
+        plugin = owner;
+        owner.getServer().getScheduler().runTaskTimer(owner, () -> CUES.tick(), 1L, 1L);
+    }
+
+    public static Component get(String key, TagResolver... values) {
+        return MiniMessage.miniMessage().deserialize(raw(key), values);
+    }
+
+    public static void send(Audience to, String key, TagResolver... values) {
+        String raw = raw(key);
+        if (raw.isEmpty()) {
+            return;
+        }
+        to.sendMessage(get(key, values));
+        Cue cue = OWN_CUES.containsKey(key) ? OWN_CUES.get(key) : MatopyllyCues.forMessage(key, raw);
+        if (cue != null) {
+            CUES.play(to, cue);
+        }
+    }
+
+    /** Tells the target, and with the "-for" line also the sender when that is someone else. */
+    public static void sendAbout(CommandSender sender, Player target, String key, TagResolver... values) {
+        send(target, key, values);
+        if (!sender.equals(target)) {
+            send(sender, key + "-for", TagResolver.resolver(values), p("player", target.getName()));
+        }
+    }
+
+    /** A value shown as plain text: tags in it do nothing. */
+    public static TagResolver p(String name, Object value) {
+        return Placeholder.unparsed(name, String.valueOf(value));
+    }
+
+    /** Call it when a player leaves. */
+    public static void forget(UUID player) {
+        CUES.forget(player);
+    }
+
+    private static String raw(String key) {
+        return plugin.getConfig().getString("messages." + key, key);
+    }
+}

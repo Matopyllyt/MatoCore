@@ -1,0 +1,54 @@
+# MatoCore's texts, in MiniMessage. They follow the Matopylly Design Language 4.
+# Delete a line to get its default text back. An empty text ("") sends nothing.
+# Changes need a server restart.
+messages:
+  broadcast: "<#D4D4D4><#DE5EA3>◆</#DE5EA3> <b><#FFFFFF>Matoja</#FFFFFF></b> <#77717F>»</#77717F> <message>"
+
+  players-only: "<#D4D4D4><#FF5C5C>✘</#FF5C5C> Vain pelaajat voivat käyttää tätä komentoa."
+  failed: "<#D4D4D4><#FF5C5C>✘</#FF5C5C> Jokin esti komennon."
+  player-dead: "<#D4D4D4><#FF5C5C>✘</#FF5C5C> Pelaaja <#FFFFFF><player></#FFFFFF> on kuollut."
+
+  # A "-for" line goes to the one who used the command on another player.
+  gamemode-set: "<#D4D4D4><#62E36A>✔</#62E36A> Pelimuotosi on nyt <#FFFFFF><mode></#FFFFFF>."
+  gamemode-set-for: "<#D4D4D4><#62E36A>✔</#62E36A> Pelaajan <#FFFFFF><player></#FFFFFF> pelimuoto on nyt <#FFFFFF><mode></#FFFFFF>."
+
+  speed-walk: "<#D4D4D4><#62E36A>✔</#62E36A> Kävelynopeutesi on nyt <#FFFFFF><speed></#FFFFFF>."
+  speed-walk-for: "<#D4D4D4><#62E36A>✔</#62E36A> Pelaajan <#FFFFFF><player></#FFFFFF> kävelynopeus on nyt <#FFFFFF><speed></#FFFFFF>."
+  speed-fly: "<#D4D4D4><#62E36A>✔</#62E36A> Lentonopeutesi on nyt <#FFFFFF><speed></#FFFFFF>."
+  speed-fly-for: "<#D4D4D4><#62E36A>✔</#62E36A> Pelaajan <#FFFFFF><player></#FFFFFF> lentonopeus on nyt <#FFFFFF><speed></#FFFFFF>."
+
+  fly-on: "<#D4D4D4><#62E36A>✔</#62E36A> Lentäminen on nyt <#FFFFFF>päällä</#FFFFFF>."
+  fly-on-for: "<#D4D4D4><#62E36A>✔</#62E36A> Pelaajan <#FFFFFF><player></#FFFFFF> lentäminen on nyt <#FFFFFF>päällä</#FFFFFF>."
+  fly-off: "<#D4D4D4><#62E36A>✔</#62E36A> Lentäminen on nyt <#FFFFFF>pois päältä</#FFFFFF>."
+  fly-off-for: "<#D4D4D4><#62E36A>✔</#62E36A> Pelaajan <#FFFFFF><player></#FFFFFF> lentäminen on nyt <#FFFFFF>pois päältä</#FFFFFF>."
+  fly-always: "<#D4D4D4><#5AB4FF>ℹ</#5AB4FF> Pelimuodossa <#FFFFFF><mode></#FFFFFF> voi aina lentää."
+
+  god-on: "<#D4D4D4><#62E36A>✔</#62E36A> Kuolemattomuus on nyt <#FFFFFF>päällä</#FFFFFF>."
+  god-on-for: "<#D4D4D4><#62E36A>✔</#62E36A> Pelaajan <#FFFFFF><player></#FFFFFF> kuolemattomuus on nyt <#FFFFFF>päällä</#FFFFFF>."
+  god-off: "<#D4D4D4><#62E36A>✔</#62E36A> Kuolemattomuus on nyt <#FFFFFF>pois päältä</#FFFFFF>."
+  god-off-for: "<#D4D4D4><#62E36A>✔</#62E36A> Pelaajan <#FFFFFF><player></#FFFFFF> kuolemattomuus on nyt <#FFFFFF>pois päältä</#FFFFFF>."
+
+  heal: "<#D4D4D4><#62E36A>✔</#62E36A> Sinut parannettiin."
+  heal-for: "<#D4D4D4><#62E36A>✔</#62E36A> Paransit pelaajan <#FFFFFF><player></#FFFFFF>."
+  feed: "<#D4D4D4><#62E36A>✔</#62E36A> Nälkäsi on poissa."
+  feed-for: "<#D4D4D4><#62E36A>✔</#62E36A> Ruokit pelaajan <#FFFFFF><player></#FFFFFF>."
+
+  item-received: "<#D4D4D4><#62E36A>✔</#62E36A> Sait: <#FFFFFF><count>x <item></#FFFFFF>."
+  item-given: "<#D4D4D4><#62E36A>✔</#62E36A> Annoit pelaajalle <#FFFFFF><player></#FFFFFF>: <#FFFFFF><count>x <item></#FFFFFF>."
+  item-too-many: "<#D4D4D4><#FF5C5C>✘</#FF5C5C> Tätä voi antaa kerralla enintään <#FFFFFF><max></#FFFFFF>."
+  item-empty: "<#D4D4D4><#FF5C5C>✘</#FF5C5C> Tätä ei voi antaa."
+  inventory-full: "<#D4D4D4><#FF9F2E>⚠</#FF9F2E> Tavaraluettelosi on täynnä. Maahan putosi <#FFFFFF><count></#FFFFFF>."
+
+  tphere: "<#D4D4D4><#62E36A>✔</#62E36A> Pelaaja <#FFFFFF><player></#FFFFFF> siirrettiin luoksesi."
+  tphere-target: "<#D4D4D4><#5AB4FF>ℹ</#5AB4FF> Sinut siirrettiin pelaajan <#FFFFFF><player></#FFFFFF> luo."
+  tphere-self: "<#D4D4D4><#FF5C5C>✘</#FF5C5C> Et voi siirtää itseäsi luoksesi."
+  back: "<#D4D4D4><#62E36A>✔</#62E36A> Palasit edelliseen paikkaan."
+  back-none: "<#D4D4D4><#5AB4FF>ℹ</#5AB4FF> Ei paikkaa, johon palata."
+
+  vanish-on: "<#D4D4D4><#62E36A>✔</#62E36A> Olet piilossa. Pelaajat eivät näe sinua."
+  vanish-off: "<#D4D4D4><#62E36A>✔</#62E36A> Pelaajat näkevät sinut taas."
+  vanish-bar: "<#D4D4D4>Olet piilossa"
+  staff-joined: "<#D4D4D4><#FF7780>ꜱᴛᴀꜰꜰ</#FF7780> <#FFFFFF><player></#FFFFFF> liittyi piilossa."
+  staff-left: "<#D4D4D4><#FF7780>ꜱᴛᴀꜰꜰ</#FF7780> <#FFFFFF><player></#FFFFFF> poistui piilossa."
+
+  invsee-self: "<#D4D4D4><#FF5C5C>✘</#FF5C5C> Et voi avata omaa tavaraluetteloasi näin."

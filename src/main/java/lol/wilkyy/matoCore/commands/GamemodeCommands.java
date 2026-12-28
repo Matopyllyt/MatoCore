@@ -1,55 +1,38 @@
 package lol.wilkyy.matoCore.commands;
 
 import io.papermc.paper.command.brigadier.Commands;
-import lol.wilkyy.matoCore.utils.MessageUtil;
+import lol.wilkyy.matoCore.utils.Msg;
 import org.bukkit.GameMode;
-import org.bukkit.entity.Player;
 
-public class GamemodeCommands {
+import static lol.wilkyy.matoCore.utils.Msg.p;
+
+/** /gmc, /gms, /gma and /gmsp, each with [player]. */
+public final class GamemodeCommands {
+
+    private GamemodeCommands() {
+    }
+
     public static void register(Commands registrar) {
-        registrar.register(Commands.literal("gmc")
-                .requires(source -> source.getExecutor() instanceof Player)
-                .executes(ctx -> {
-                    Player player = (Player) ctx.getSource().getSender();
+        register(registrar, "gmc", GameMode.CREATIVE);
+        register(registrar, "gms", GameMode.SURVIVAL);
+        register(registrar, "gma", GameMode.ADVENTURE);
+        register(registrar, "gmsp", GameMode.SPECTATOR);
+    }
 
-                    player.setGameMode(GameMode.CREATIVE);
+    private static void register(Commands registrar, String name, GameMode mode) {
+        registrar.register(CommandUtil.selfOrOther(name, (sender, target) -> {
+            target.setGameMode(mode);
+            if (target.getGameMode() != mode) { // another plugin cancelled it
+                Msg.send(sender, "failed");
+                return 0;
+            }
+            Msg.sendAbout(sender, target, "gamemode-set", p("mode", displayName(mode)));
+            return 1;
+        }).build(), "Vaihtaa pelimuodon: " + displayName(mode));
+    }
 
-                    MessageUtil.Message(player, "<gray>Pelimuodoksi asetettu <white>Creative");
-                    return 1;
-                })
-                .build());
-        registrar.register(Commands.literal("gms")
-                .requires(source -> source.getExecutor() instanceof Player)
-                .executes(ctx -> {
-                    Player player = (Player) ctx.getSource().getSender();
-
-                    player.setGameMode(GameMode.SURVIVAL);
-
-                    MessageUtil.Message(player, "<gray>Pelimuodoksi asetettu <white>Survival");
-                    return 1;
-                })
-                .build());
-        registrar.register(Commands.literal("gmsp")
-                .requires(source -> source.getExecutor() instanceof Player)
-                .executes(ctx -> {
-                    Player player = (Player) ctx.getSource().getSender();
-
-                    player.setGameMode(GameMode.SPECTATOR);
-
-                    MessageUtil.Message(player, "<gray>Pelimuodoksi asetettu <white>Spectator");
-                    return 1;
-                })
-                .build());
-        registrar.register(Commands.literal("gma")
-                .requires(source -> source.getExecutor() instanceof Player)
-                .executes(ctx -> {
-                    Player player = (Player) ctx.getSource().getSender();
-
-                    player.setGameMode(GameMode.ADVENTURE);
-
-                    MessageUtil.Message(player, "<gray>Pelimuodoksi asetettu <white>Adventure");
-                    return 1;
-                })
-                .build());
+    static String displayName(GameMode mode) {
+        String name = mode.name();
+        return name.charAt(0) + name.substring(1).toLowerCase(java.util.Locale.ROOT);
     }
 }

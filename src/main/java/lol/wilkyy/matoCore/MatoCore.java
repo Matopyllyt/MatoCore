@@ -1,25 +1,53 @@
 package lol.wilkyy.matoCore;
 
+import io.papermc.paper.command.brigadier.Commands;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
+import lol.wilkyy.matoCore.commands.BackCommand;
 import lol.wilkyy.matoCore.commands.GamemodeCommands;
 import lol.wilkyy.matoCore.commands.GiveCommand;
+import lol.wilkyy.matoCore.commands.InvseeCommand;
+import lol.wilkyy.matoCore.commands.PlayerCommands;
 import lol.wilkyy.matoCore.commands.SpeedCommand;
+import lol.wilkyy.matoCore.commands.StaffCommands;
+import lol.wilkyy.matoCore.commands.TpCommand;
+import lol.wilkyy.matoCore.commands.VanishCommand;
+import lol.wilkyy.matoCore.utils.Msg;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.plugin.java.JavaPlugin;
 
-public final class MatoCore extends JavaPlugin {
+public final class MatoCore extends JavaPlugin implements Listener {
 
     @Override
     public void onEnable() {
+        saveDefaultConfig();
+        Msg.start(this);
+
+        BackCommand back = new BackCommand();
+        InvseeCommand invsee = new InvseeCommand();
+        VanishCommand vanish = new VanishCommand(this);
+        for (Listener listener : new Listener[]{this, back, invsee, vanish}) {
+            getServer().getPluginManager().registerEvents(listener, this);
+        }
+
         getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> {
-            SpeedCommand.register(event.registrar());
-
-            GamemodeCommands.register(event.registrar());
-
-            GiveCommand.register(event.registrar());
+            Commands registrar = event.registrar();
+            SpeedCommand.register(registrar);
+            GamemodeCommands.register(registrar);
+            GiveCommand.register(registrar);
+            TpCommand.register(registrar);
+            PlayerCommands.register(registrar);
+            StaffCommands.register(registrar);
+            back.register(registrar);
+            invsee.register(registrar);
+            vanish.register(registrar);
         });
     }
 
-    @Override
-    public void onDisable() {
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onQuit(PlayerQuitEvent event) {
+        Msg.forget(event.getPlayer().getUniqueId());
     }
 }

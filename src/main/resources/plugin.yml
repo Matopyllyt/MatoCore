@@ -2,7 +2,92 @@ name: MatoCore
 version: '${version}'
 
 main: lol.wilkyy.matoCore.MatoCore
-api-version: '26.2'
+api-version: '26.3'
 load: POSTWORLD
 
 authors: [ wilkyy ]
+
+# Each one stands alone: "matocore.fly.others" also needs "matocore.fly".
+# /tp and /teleport use Minecraft's own permission, minecraft.command.teleport.
+permissions:
+  matocore.gmc:
+    description: /gmc - Creative mode, for yourself.
+    default: op
+  matocore.gmc.others:
+    description: /gmc <player>.
+    default: op
+  matocore.gms:
+    description: /gms - Survival mode, for yourself.
+    default: op
+  matocore.gms.others:
+    description: /gms <player>.
+    default: op
+  matocore.gma:
+    description: /gma - Adventure mode, for yourself.
+    default: op
+  matocore.gma.others:
+    description: /gma <player>.
+    default: op
+  matocore.gmsp:
+    description: /gmsp - Spectator mode, for yourself.
+    default: op
+  matocore.gmsp.others:
+    description: /gmsp <player>.
+    default: op
+  matocore.speed:
+    description: /speed - Walk and fly speed, for yourself.
+    default: op
+  matocore.speed.others:
+    description: /speed <player>.
+    default: op
+  matocore.fly:
+    description: /fly - Flying, for yourself.
+    default: op
+  matocore.fly.others:
+    description: /fly <player>.
+    default: op
+  matocore.god:
+    description: /god - Taking no damage, for yourself.
+    default: op
+  matocore.god.others:
+    description: /god <player>.
+    default: op
+  matocore.heal:
+    description: /heal - Healing, for yourself.
+    default: op
+  matocore.heal.others:
+    description: /heal <player>.
+    default: op
+  matocore.feed:
+    description: /feed - Filling hunger, for yourself.
+    default: op
+  matocore.feed.others:
+    description: /feed <player>.
+    default: op
+  matocore.i:
+    description: /i - Gives you an item.
+    default: op
+  matocore.give:
+    description: /give - Gives items to players.
+    default: op
+  matocore.tphere:
+    description: /tphere - Moves a player to you.
+    default: op
+  matocore.back:
+    description: /back - Returns to where you were before a teleport or a death.
+    default: op
+  matocore.vanish:
+    description: /vanish - Hides you from other players.
+    default: op
+  matocore.vanish.see:
+    description: Sees vanished players.
+    default: op
+  matocore.invsee:
+    description: /invsee - Looks into a player's inventory.
+    default: op
+  matocore.invsee.edit:
+    description: Moves items in /invsee.
+    default: op
+  matocore.broadcast:
+    description: /broadcast - Sends a message to everyone on this server.
+    default: op
