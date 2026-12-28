@@ -1,4 +1,4 @@
-// Matopylly Design Language 4.0.0: 323 cues and 13 songs, made from vanilla sounds, and the engine that plays them.
+// Matopylly Design Language 6.0.0: 323 cues and 13 songs, made from vanilla sounds, and the engine that plays them.
 // For Paper plugins and Fabric mods. It needs no library. Generated from cues.yml: change the package to your own.
 // Send its sounds with MatopyllyCuePlayer (server) or MatopyllyClientCues (client mod).
 package lol.wilkyy.matoCore.utils;
@@ -2159,35 +2159,36 @@ public final class MatopyllyCues {
             guild-joined=party-join guild-left=party-leave guild-kicked=party-leave guild-role=party-leader guild-disbanded=party-disbanded guild-deposit=sold
             pet-called=pet-called pet-dismissed=pet-dismissed pet-not-yours=denied pet-died=pet-died mail-new-one=mail mail-new-other=mail
             mail-sent=message-sent mail-empty=nothing vote-reminder=tip store-thanks=bought afk-on=afk afk-off=afk-back
-            afk-notice=none afk-warning=restart-soon list-empty=nothing menu-back=back menu-previous=page-back menu-next=page-next
-            menu-close=menu-close menu-selected=select menu-locked=locked ability-slot-ready=ability-ready ability-slot-wait=not-yet ability-cooldown=not-yet
-            ability-ready=ability-ready ability-interrupted=interrupted ability-no-mana=no-mana ability-reloading=reload-step ability-combo=combo announce-restart=restart-soon
-            announce-restart-off=lifted announce-maintenance=announcement announce-event-soon=event-soon announce-event-on=event-start announce-event-over=event-end announce-vote-goal=cheer
-            announce-sale=announcement announce-store-goal=announcement vote-thanks=payday tip=tip news-hint=info news-off=saved
-            channel-chat=channel channel-chat-ranked=channel direct-from=message direct-to=message-sent mention=mention channel-switched=saved
-            channel-switched-global=saved channel-empty=nothing channel-closed=denied hit-normal=hit hit-critical=crit hit-element=hit
-            hit-heal=heal hit-shield=hit-blocked hit-miss=hit-missed hit-blocked=hit-blocked hit-immune=hit-immune hit-xp=xp
-            hit-coins=coin usage-argument=none countdown-chat=time-mark countdown-bar=none countdown-go=go countdown-paused=unready
-            countdown-resumed=ready countdown-cancelled=cancelled restart-bar=none teleport-bar=none kick-kicked=none kick-banned=none
-            kick-tempbanned=none kick-full=none kick-maintenance=none kick-restart=none kick-whitelist=none kick-version=none
-            kick-timeout=none kick-duplicate=none kick-idle=none kick-error=none form-save=submit form-cancel=back
-            form-search-title=search gear-set-active=none gear-ability-cost=none gear-requirement-met=none gear-requirement-unmet=none gear-broken=none
-            join-friend=friend-join server-moved=info welcome-new=first-join welcome-back=welcome welcome-start=tip welcome-away=none
-            vanish-on=saved vanish-off=saved kill-first=first-blood kill-final=final-two kill-streak=streak kill-streak-ended=streak-ended
-            kill-team-out=team-out death-you=death death-place=none board-loading=none mute-notice=punished mute-notice-permanent=punished
-            warn-notice=punished removed-notice=punished ban-notice=none jail-notice=punished mute-blocked=denied mute-over=lifted
-            punish-lifted=lifted filter-blocked=denied freeze-notice=punished freeze-over=lifted report-sent=report-sent report-done=info
-            staff-report=staff-report staff-report-taken=info staff-flag=staff-alert history-empty=nothing npc-line=npc-talk npc-reply-old=nothing
-            npc-dialog-title=npc-choice quest-new=quest-new quest-next=quest-step quest-turn-in=quest-ready quest-complete=quest-complete quest-failed=quest-failed
-            quest-dropped=deleted quest-daily-ready=daily-ready quest-complete-title=quest-complete request-party=request request-guild=request request-trade=request
-            request-teleport=request request-teleport-here=request request-duel=request request-accepted=request-accepted request-you-declined=cancel request-reminder=mention
-            request-cancelled=cancel request-cancelled-by=request-declined request-gone=request-expired request-unavailable=request-declined request-none=nothing request-several=request
-            results-win-title=win results-lose-title=lose results-item=none results-item-common=none results-duplicate=none results-mailed=mail
-            results-best=personal-best results-level-title=level-up results-level=level-up results-unlocked=none results-daily=gift results-crate=crate-open
-            results-crate-everyone=gift results-milestone=milestone motd-full=none motd-maintenance=none motd-private=none motd-version=none
-            shop-missing=cant-afford shop-sold-out=none reward-claimed=daily-claimed reward-unlocks=locked advancement-made=secret advancement-challenge=achievement
-            waypoint-set=waypoint-set waypoint-removed=deleted waypoint-reached=arrived waypoint-shared=waypoint-set region-claim=region-enter region-own-claim=region-enter
-            region-wilderness=region-leave region-safe=safe-zone region-pvp=danger-zone region-pvp-ahead=danger-zone region-town-title=discovery
+            afk-notice=none afk-warning=restart-soon list-empty=nothing menu-back=back menu-page-other=page-next menu-order=sort
+            menu-search=search menu-empty=nothing menu-status-open=none menu-status-wait=none menu-selected=select menu-locked=locked
+            ability-slot-ready=ability-ready ability-slot-wait=not-yet ability-cooldown=not-yet ability-ready=ability-ready ability-interrupted=interrupted ability-no-mana=no-mana
+            ability-reloading=reload-step ability-combo=combo announce-restart=restart-soon announce-restart-off=lifted announce-maintenance=announcement announce-event-soon=event-soon
+            announce-event-on=event-start announce-event-over=event-end announce-vote-goal=cheer announce-sale=announcement announce-store-goal=announcement vote-thanks=payday
+            tip=tip news-hint=info news-off=saved channel-chat=channel channel-chat-ranked=channel direct-from=message
+            direct-to=message-sent mention=mention channel-switched=saved channel-switched-global=saved channel-empty=nothing channel-closed=denied
+            hit-normal=hit hit-critical=crit hit-element=hit hit-heal=heal hit-shield=hit-blocked hit-miss=hit-missed
+            hit-blocked=hit-blocked hit-immune=hit-immune hit-xp=xp hit-coins=coin usage-argument=none countdown-chat=time-mark
+            countdown-bar=none countdown-go=go countdown-paused=unready countdown-resumed=ready countdown-cancelled=cancelled restart-bar=none
+            teleport-bar=none kick-kicked=none kick-banned=none kick-tempbanned=none kick-full=none kick-maintenance=none
+            kick-restart=none kick-whitelist=none kick-version=none kick-timeout=none kick-duplicate=none kick-idle=none
+            kick-error=none form-save=submit form-cancel=back form-search-title=search gear-set-active=none gear-ability-cost=none
+            gear-requirement-met=none gear-requirement-unmet=none gear-broken=none join-friend=friend-join server-moved=info welcome-new=first-join
+            welcome-back=welcome welcome-start=tip welcome-away=none vanish-on=saved vanish-off=saved kill-first=first-blood
+            kill-final=final-two kill-streak=streak kill-streak-ended=streak-ended kill-team-out=team-out death-you=death death-place=none
+            board-loading=none mute-notice=punished mute-notice-permanent=punished warn-notice=punished removed-notice=punished ban-notice=none
+            jail-notice=punished mute-blocked=denied mute-over=lifted punish-lifted=lifted filter-blocked=denied freeze-notice=punished
+            freeze-over=lifted report-sent=report-sent report-done=info staff-report=staff-report staff-report-taken=info staff-flag=staff-alert
+            history-empty=nothing npc-line=npc-talk npc-reply-old=nothing npc-dialog-title=npc-choice quest-new=quest-new quest-next=quest-step
+            quest-turn-in=quest-ready quest-complete=quest-complete quest-failed=quest-failed quest-dropped=deleted quest-daily-ready=daily-ready quest-complete-title=quest-complete
+            request-party=request request-guild=request request-trade=request request-teleport=request request-teleport-here=request request-duel=request
+            request-accepted=request-accepted request-you-declined=cancel request-reminder=mention request-cancelled=cancel request-cancelled-by=request-declined request-gone=request-expired
+            request-unavailable=request-declined request-none=nothing request-several=request results-win-title=win results-lose-title=lose results-item=none
+            results-item-common=none results-duplicate=none results-mailed=mail results-best=personal-best results-level-title=level-up results-level=level-up
+            results-unlocked=none results-daily=gift results-crate=crate-open results-crate-everyone=gift results-milestone=milestone motd-full=none
+            motd-maintenance=none motd-private=none motd-version=none shop-missing=cant-afford shop-sold-out=none reward-claimed=daily-claimed
+            reward-unlocks=locked advancement-made=secret advancement-challenge=achievement waypoint-set=waypoint-set waypoint-removed=deleted waypoint-reached=arrived
+            waypoint-shared=waypoint-set region-claim=region-enter region-own-claim=region-enter region-wilderness=region-leave region-safe=safe-zone region-pvp=danger-zone
+            region-pvp-ahead=danger-zone region-town-title=discovery
             """;
         for (String link : links.trim().split("\\s+")) MESSAGES.put(link.substring(0, link.indexOf('=')), link.substring(link.indexOf('=') + 1));
     }

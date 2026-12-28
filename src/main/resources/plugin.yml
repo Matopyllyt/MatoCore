@@ -4,7 +4,7 @@ version: '${version}'
 main: lol.wilkyy.matoCore.MatoCore
 api-version: '26.3'
 load: POSTWORLD
-softdepend: [ TAB, LuckPerms ]
+softdepend: [ TAB, LuckPerms, kusitaisto, ruudukkotaisto ]
 
 authors: [ wilkyy ]
 
@@ -91,6 +91,12 @@ permissions:
     default: op
   matocore.invsee.edit:
     description: Moves items in /invsee.
+    default: op
+  matocore.achievements:
+    description: /achievements - Shows your achievements.
+    default: true
+  matocore.achievements.others:
+    description: /achievements <player>.
     default: op
   matocore.broadcast:
     description: /broadcast - Sends a message to everyone on this server.

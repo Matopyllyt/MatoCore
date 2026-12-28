@@ -46,11 +46,27 @@ public final class Msg {
         if (raw.isEmpty()) {
             return;
         }
-        to.sendMessage(get(key, values));
+        quiet(to, key, values);
         Cue cue = OWN_CUES.containsKey(key) ? OWN_CUES.get(key) : MatopyllyCues.forMessage(key, raw);
         if (cue != null) {
-            CUES.play(to, cue);
+            cue(to, cue);
         }
+    }
+
+    /** Sends the text without a sound. */
+    public static void quiet(Audience to, String key, TagResolver... values) {
+        if (!raw(key).isEmpty()) {
+            to.sendMessage(get(key, values));
+        }
+    }
+
+    public static void cue(Audience to, Cue cue) {
+        CUES.play(to, cue);
+    }
+
+    /** Runs our menus, with these texts and sounds. The caller registers it and closes its menus at the end. */
+    public static MatopyllyMenu.Host menus() {
+        return new MatopyllyMenu.Host(plugin, CUES, (player, key, values) -> get(key, values));
     }
 
     /** Tells the target, and with the "-for" line also the sender when that is someone else. */
@@ -73,6 +89,8 @@ public final class Msg {
 
     /** The text as it is in config.yml, not parsed. */
     public static String raw(String key) {
-        return plugin.getConfig().getString("messages." + key, key);
+        // Without a second argument: with one, a text missing from config.yml would not get its default.
+        String text = plugin.getConfig().getString("messages." + key);
+        return text == null ? key : text;
     }
 }

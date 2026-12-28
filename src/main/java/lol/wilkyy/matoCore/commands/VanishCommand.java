@@ -59,7 +59,7 @@ public final class VanishCommand implements Listener {
     public VanishCommand(JavaPlugin plugin) {
         this.plugin = plugin;
         this.store = new VanishStore(plugin);
-        this.bar = BossBar.bossBar(Msg.get("vanish-bar"), 1f, BossBar.Color.WHITE, BossBar.Overlay.PROGRESS);
+        this.bar = BossBar.bossBar(Msg.get("vanish-boss-bar"), 1f, BossBar.Color.RED, BossBar.Overlay.PROGRESS);
         // Again and again for the tag: see TabTag.
         plugin.getServer().getScheduler().runTaskTimer(plugin, () -> {
             for (Player player : Bukkit.getOnlinePlayers()) {
@@ -93,7 +93,7 @@ public final class VanishCommand implements Listener {
                 .build(), "Piilottaa sinut pelaajilta");
     }
 
-    private boolean isVanished(Player player) {
+    public boolean isVanished(Player player) {
         return vanished.contains(player.getUniqueId());
     }
 

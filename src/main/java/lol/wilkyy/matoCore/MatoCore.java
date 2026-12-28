@@ -2,6 +2,8 @@ package lol.wilkyy.matoCore;
 
 import io.papermc.paper.command.brigadier.Commands;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
+import lol.wilkyy.matoCore.achievements.Achievements;
+import lol.wilkyy.matoCore.commands.AchievementsCommand;
 import lol.wilkyy.matoCore.commands.BackCommand;
 import lol.wilkyy.matoCore.commands.CenterCommand;
 import lol.wilkyy.matoCore.commands.GamemodeCommands;
@@ -21,6 +23,8 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 public final class MatoCore extends JavaPlugin implements Listener {
 
+    private Achievements achievements;
+
     @Override
     public void onEnable() {
         saveDefaultConfig();
@@ -29,7 +33,8 @@ public final class MatoCore extends JavaPlugin implements Listener {
         BackCommand back = new BackCommand();
         InvseeCommand invsee = new InvseeCommand();
         VanishCommand vanish = new VanishCommand(this);
-        for (Listener listener : new Listener[]{this, back, invsee, vanish}) {
+        achievements = new Achievements(this, vanish::isVanished);
+        for (Listener listener : new Listener[]{this, back, invsee, vanish, achievements}) {
             getServer().getPluginManager().registerEvents(listener, this);
         }
 
@@ -42,10 +47,18 @@ public final class MatoCore extends JavaPlugin implements Listener {
             PlayerCommands.register(registrar);
             StaffCommands.register(registrar);
             CenterCommand.register(registrar);
+            AchievementsCommand.register(registrar, achievements);
             back.register(registrar);
             invsee.register(registrar);
             vanish.register(registrar);
         });
+    }
+
+    @Override
+    public void onDisable() {
+        if (achievements != null) {
+            achievements.stop();
+        }
     }
 
     @EventHandler(priority = EventPriority.MONITOR)

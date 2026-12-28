@@ -1,8 +1,8 @@
-# MatoCore's texts, in MiniMessage. They follow the Matopylly Design Language 4.
+# MatoCore's texts, in MiniMessage. They follow the Matopylly Design Language 6.
 # Delete a line to get its default text back. An empty text ("") sends nothing.
 # Changes need a server restart.
 messages:
-  broadcast: "<#D4D4D4><#DE5EA3>◆</#DE5EA3> <b><#FFFFFF>Matoja</#FFFFFF></b> <#77717F>»</#77717F> <message>"
+  broadcast: "<#D4D4D4><#FF9FCB>◆</#FF9FCB> <b><#FFFFFF>Matoja</#FFFFFF></b> <#77717F>»</#77717F> <message>"
 
   players-only: "<#D4D4D4><#FF5C5C>✘</#FF5C5C> Vain pelaajat voivat käyttää tätä komentoa."
   failed: "<#D4D4D4><#FF5C5C>✘</#FF5C5C> Jokin esti komennon."
@@ -54,10 +54,40 @@ messages:
   vanish-leave: "<#D4D4D4><#9A9A9A>○</#9A9A9A> <#FFFFFF><player></#FFFFFF> poistui."
   vanish-join: "<#D4D4D4><#62E36A>●</#62E36A> <#FFFFFF><player></#FFFFFF> liittyi."
   # The boss bar while you are vanished.
-  vanish-bar: "<#D4D4D4>Olet piilossa"
+  vanish-boss-bar: "<#FFFFFF><sprite:gui:mob_effect/invisibility> Olet piilossa <sprite:gui:mob_effect/invisibility>"
   # Comes after the name in the player list. Only vanished players and staff see it.
   tab-vanished: " <#9A9A9A>Piilossa</#9A9A9A>"
   staff-joined: "<#D4D4D4><#FF7780>ꜱᴛᴀꜰꜰ</#FF7780> <#FFFFFF><player></#FFFFFF> liittyi piilossa."
   staff-left: "<#D4D4D4><#FF7780>ꜱᴛᴀꜰꜰ</#FF7780> <#FFFFFF><player></#FFFFFF> poistui piilossa."
 
   invsee-self: "<#D4D4D4><#FF5C5C>✘</#FF5C5C> Et voi avata omaa tavaraluetteloasi näin."
+
+  # Achievements. What they are is in the database. The "-others" lines go to everyone else on the server.
+  achievement-made: "<#D4D4D4><#62E36A>✔</#62E36A> Sait saavutuksen <#FFFFFF><title></#FFFFFF>. <click:run_command:'/achievements'><hover:show_text:'<#D4D4D4>Avaa saavutukset'><#5AB4FF>[Saavutukset]</#5AB4FF></hover></click>"
+  achievement-made-others: "<#D4D4D4><#62E36A>✔</#62E36A> <#FFFFFF><player></#FFFFFF> sai saavutuksen <#FFFFFF><title></#FFFFFF>."
+  achievement-challenge: "<#D4D4D4><#FFE15C>⭐</#FFE15C> Suoritit haasteen <#FFFFFF><title></#FFFFFF>. <click:run_command:'/achievements'><hover:show_text:'<#D4D4D4>Avaa saavutukset'><#5AB4FF>[Saavutukset]</#5AB4FF></hover></click>"
+  achievement-challenge-others: "<#D4D4D4><#FFE15C>⭐</#FFE15C> <#FFFFFF><player></#FFFFFF> suoritti haasteen <#FFFFFF><title></#FFFFFF>."
+  achievement-many: "<#D4D4D4><#62E36A>✔</#62E36A> Sait <#FFFFFF><count></#FFFFFF> saavutusta. <click:run_command:'/achievements'><hover:show_text:'<#D4D4D4>Avaa saavutukset'><#5AB4FF>[Saavutukset]</#5AB4FF></hover></click>"
+  achievements-unavailable: "<#D4D4D4><#FF5C5C>✘</#FF5C5C> Saavutukset eivät ole nyt käytössä. Yritä pian uudelleen."
+  # The menu. The two titles are plain text, without colors.
+  achievements-title: "Saavutukset"
+  achievements-own-title: "Omat saavutukset"
+  achievements-own: "<#FFFFFF>Omat saavutukset"
+  achievements-name: "<#FFFFFF><name>"
+  achievements-name-missing: "<#9A9A9A><name>"
+  achievements-text: "<!i><#D4D4D4><text>"
+  achievements-count: "<!i><#D4D4D4>Saatu <#FFFFFF><count>/<total></#FFFFFF>"
+  achievements-all: "<!i><#D4D4D4><#62E36A>✔</#62E36A> Kaikki saatu"
+  achievements-nothing: "<!i><#9A9A9A>Täällä ei ole vielä saavutuksia"
+  achievements-date: "<!i><#D4D4D4><#62E36A>✔</#62E36A> Saatu <#FFFFFF><date></#FFFFFF>"
+  achievements-missing: "<!i><#D4D4D4><#FF5C5C>✘</#FF5C5C> <text>"
+  achievements-empty: "<#FFFFFF>Ei vielä saavutuksia"
+  achievements-empty-hint: "<!i><#D4D4D4>Avaa luokka, niin näet miten niitä saa."
+
+  # Used by every menu.
+  menu-progress: "<!i><#D4D4D4><#FF9FCB><filled></#FF9FCB><#77717F><empty></#77717F> <#FFFFFF><amount></#FFFFFF>/<#FFFFFF><goal></#FFFFFF>"
+  menu-back: "<#FFFFFF>← Takaisin"
+  menu-open: "<!i><#9A9A9A><#5AB4FF>☞</#5AB4FF> Avaa klikkaamalla"
+  menu-page: "<#FFFFFF>Sivu <page>/<pages>"
+  menu-page-other: "<#FFFFFF>Sivu <page>"
+  menu-page-open: "<!i><#9A9A9A><#5AB4FF>☞</#5AB4FF> Avaa klikkaamalla"

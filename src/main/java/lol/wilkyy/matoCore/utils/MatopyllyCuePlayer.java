@@ -1,4 +1,4 @@
-// Matopylly Design Language 4.0.0: plays the cues to players, from a Paper plugin or a server-side Fabric mod.
+// Matopylly Design Language 6.0.0: plays the cues to players, from a Paper plugin or a server-side Fabric mod.
 // It needs MatopyllyCues.java and Adventure. Change the package to your own.
 package lol.wilkyy.matoCore.utils;
 
