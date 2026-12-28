@@ -4,6 +4,7 @@ version: '${version}'
 main: lol.wilkyy.matoCore.MatoCore
 api-version: '26.3'
 load: POSTWORLD
+softdepend: [ TAB ]
 
 authors: [ wilkyy ]
 

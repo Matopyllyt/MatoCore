@@ -71,7 +71,8 @@ public final class Msg {
         CUES.forget(player);
     }
 
-    private static String raw(String key) {
+    /** The text as it is in config.yml, not parsed. */
+    public static String raw(String key) {
         return plugin.getConfig().getString("messages." + key, key);
     }
 }

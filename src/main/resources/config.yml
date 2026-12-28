@@ -47,7 +47,10 @@ messages:
 
   vanish-on: "<#D4D4D4><#62E36A>✔</#62E36A> Olet piilossa. Pelaajat eivät näe sinua."
   vanish-off: "<#D4D4D4><#62E36A>✔</#62E36A> Pelaajat näkevät sinut taas."
+  # The boss bar while you are vanished.
   vanish-bar: "<#D4D4D4>Olet piilossa"
+  # Comes after the name in the player list. Only vanished players and staff see it.
+  tab-vanished: " <#9A9A9A>Piilossa</#9A9A9A>"
   staff-joined: "<#D4D4D4><#FF7780>ꜱᴛᴀꜰꜰ</#FF7780> <#FFFFFF><player></#FFFFFF> liittyi piilossa."
   staff-left: "<#D4D4D4><#FF7780>ꜱᴛᴀꜰꜰ</#FF7780> <#FFFFFF><player></#FFFFFF> poistui piilossa."
 

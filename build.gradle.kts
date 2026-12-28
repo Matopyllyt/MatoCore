@@ -8,10 +8,13 @@ plugins {
 repositories {
     mavenCentral()
     maven("https://repo.papermc.io/repository/maven-public/")
+    maven("https://api.modrinth.com/maven")
 }
 
 dependencies {
     paperweight.paperDevBundle("26.3.build.+")
+    // TAB owns the names in the player list. Optional at runtime.
+    compileOnly("maven.modrinth:tab-was-taken:6.3.0") { isTransitive = false }
 }
 
 java {

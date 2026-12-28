@@ -2,6 +2,8 @@ package lol.wilkyy.matoCore.commands;
 
 import io.papermc.paper.command.brigadier.Commands;
 import lol.wilkyy.matoCore.utils.Msg;
+import lol.wilkyy.matoCore.utils.TabTag;
+import net.kyori.adventure.bossbar.BossBar;
 import org.bukkit.Bukkit;
 import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Player;
@@ -24,6 +26,7 @@ import static lol.wilkyy.matoCore.utils.Msg.p;
 
 /**
  * /vanish: hides you, also in the player list, from everyone without "matocore.vanish.see".
+ * The hidden player has a boss bar, and staff who see them also see a tag in the player list.
  * It is saved with the player, so it stays on after a rejoin. Each server has its own.
  */
 public final class VanishCommand implements Listener {
@@ -34,18 +37,20 @@ public final class VanishCommand implements Listener {
 
     private final JavaPlugin plugin;
     private final NamespacedKey key;
+    private final BossBar bar;
 
     public VanishCommand(JavaPlugin plugin) {
         this.plugin = plugin;
         this.key = new NamespacedKey(plugin, "vanished");
-        // An action bar text fades after three seconds.
+        this.bar = BossBar.bossBar(Msg.get("vanish-bar"), 1f, BossBar.Color.WHITE, BossBar.Overlay.PROGRESS);
+        // Again and again for the tag: see TabTag.
         plugin.getServer().getScheduler().runTaskTimer(plugin, () -> {
             for (Player player : Bukkit.getOnlinePlayers()) {
                 if (isVanished(player)) {
-                    player.sendActionBar(Msg.get("vanish-bar"));
+                    TabTag.show(player, Msg.raw("tab-vanished"));
                 }
             }
-        }, 40L, 40L);
+        }, 20L, 20L);
     }
 
     public void register(Commands registrar) {
@@ -78,9 +83,12 @@ public final class VanishCommand implements Listener {
         player.setSleepingIgnored(vanished);
         if (vanished) {
             player.setMetadata(METADATA, new FixedMetadataValue(plugin, true));
+            player.showBossBar(bar);
+            TabTag.show(player, Msg.raw("tab-vanished"));
         } else {
             player.removeMetadata(METADATA, plugin);
-            player.sendActionBar(net.kyori.adventure.text.Component.empty());
+            player.hideBossBar(bar);
+            TabTag.remove(player);
         }
         for (Player viewer : Bukkit.getOnlinePlayers()) {
             if (viewer.equals(player)) {
