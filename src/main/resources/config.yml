@@ -48,6 +48,7 @@ messages:
 
   vanish-on: "<#D4D4D4><#62E36A>✔</#62E36A> Olet piilossa. Pelaajat eivät näe sinua."
   vanish-off: "<#D4D4D4><#62E36A>✔</#62E36A> Pelaajat näkevät sinut taas."
+  vanish-not-saved: "<#D4D4D4><#FF9F2E>⚠</#FF9F2E> Muutosta ei voitu tallentaa. Se ei siirry muille palvelimille."
   # What players see when you vanish and come back. Keep them the same as the server's real leave and join lines.
   # Not used where real joins show Minecraft's own message: there these are Minecraft's own too.
   vanish-leave: "<#D4D4D4><#9A9A9A>○</#9A9A9A> <#FFFFFF><player></#FFFFFF> poistui."

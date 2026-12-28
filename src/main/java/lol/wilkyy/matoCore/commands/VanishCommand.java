@@ -4,6 +4,7 @@ import io.papermc.paper.adventure.PaperAdventure;
 import io.papermc.paper.command.brigadier.Commands;
 import lol.wilkyy.matoCore.utils.Msg;
 import lol.wilkyy.matoCore.utils.TabTag;
+import lol.wilkyy.matoCore.utils.VanishStore;
 import net.kyori.adventure.bossbar.BossBar;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.TranslatableComponent;
@@ -27,13 +28,17 @@ import org.bukkit.metadata.FixedMetadataValue;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.util.HashSet;
+import java.util.Set;
+import java.util.UUID;
+
 import static lol.wilkyy.matoCore.utils.Msg.p;
 
 /**
  * /vanish: hides you, also in the player list, from everyone without "matocore.vanish.see".
  * Those players see a leave line when you hide and a join line when you come back.
  * The hidden player has a boss bar, and staff who see them also see a tag in the player list.
- * It is saved with the player, so it stays on after a rejoin. Each server has its own.
+ * It stays on after a rejoin, and on every server: see VanishStore.
  */
 public final class VanishCommand implements Listener {
 
@@ -44,14 +49,16 @@ public final class VanishCommand implements Listener {
     private static final NamespacedKey LINES_OFF = new NamespacedKey("kusitaisto", "join_messages_off");
 
     private final JavaPlugin plugin;
-    private final NamespacedKey key;
+    private final VanishStore store;
+    /** Those who are vanished and on this server now. */
+    private final Set<UUID> vanished = new HashSet<>();
     private final BossBar bar;
     /** Whether real joins on this server use Minecraft's own line, not a game's. */
     private boolean vanillaLines;
 
     public VanishCommand(JavaPlugin plugin) {
         this.plugin = plugin;
-        this.key = new NamespacedKey(plugin, "vanished");
+        this.store = new VanishStore(plugin);
         this.bar = BossBar.bossBar(Msg.get("vanish-bar"), 1f, BossBar.Color.WHITE, BossBar.Overlay.PROGRESS);
         // Again and again for the tag: see TabTag.
         plugin.getServer().getScheduler().runTaskTimer(plugin, () -> {
@@ -73,10 +80,11 @@ public final class VanishCommand implements Listener {
                     }
                     boolean on = !isVanished(self);
                     if (on) {
-                        self.getPersistentDataContainer().set(key, PersistentDataType.BYTE, (byte) 1);
+                        vanished.add(self.getUniqueId());
                     } else {
-                        self.getPersistentDataContainer().remove(key);
+                        vanished.remove(self.getUniqueId());
                     }
+                    store.save(self, on);
                     apply(self, on);
                     fakeLine(self, on);
                     Msg.send(self, on ? "vanish-on" : "vanish-off");
@@ -86,7 +94,7 @@ public final class VanishCommand implements Listener {
     }
 
     private boolean isVanished(Player player) {
-        return player.getPersistentDataContainer().has(key, PersistentDataType.BYTE);
+        return vanished.contains(player.getUniqueId());
     }
 
     private void apply(Player player, boolean vanished) {
@@ -146,7 +154,8 @@ public final class VanishCommand implements Listener {
                 }
             }
         }
-        if (isVanished(joined)) {
+        if (store.load(joined)) {
+            vanished.add(joined.getUniqueId());
             apply(joined, true);
             event.joinMessage(null);
             tellStaff(joined, "staff-joined");
@@ -159,6 +168,12 @@ public final class VanishCommand implements Listener {
             event.quitMessage(null);
             tellStaff(event.getPlayer(), "staff-left");
         }
+    }
+
+    /** After everyone else has seen the quit. */
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onQuitDone(PlayerQuitEvent event) {
+        vanished.remove(event.getPlayer().getUniqueId());
     }
 
     private static void tellStaff(Player about, String key) {

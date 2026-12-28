@@ -13,6 +13,8 @@ repositories {
 
 dependencies {
     paperweight.paperDevBundle("26.3.build.+")
+    // Vanish is saved in LuckPerms' shared database. Optional at runtime.
+    compileOnly("net.luckperms:api:5.5")
     // TAB owns the names in the player list. Optional at runtime.
     compileOnly("maven.modrinth:tab-was-taken:6.3.0") { isTransitive = false }
 }
