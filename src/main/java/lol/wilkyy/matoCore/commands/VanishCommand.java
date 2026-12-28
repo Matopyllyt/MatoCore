@@ -1,11 +1,16 @@
 package lol.wilkyy.matoCore.commands;
 
+import io.papermc.paper.adventure.PaperAdventure;
 import io.papermc.paper.command.brigadier.Commands;
 import lol.wilkyy.matoCore.utils.Msg;
 import lol.wilkyy.matoCore.utils.TabTag;
 import net.kyori.adventure.bossbar.BossBar;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.TranslatableComponent;
+import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.NamespacedKey;
+import org.bukkit.craftbukkit.entity.CraftPlayer;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -26,6 +31,7 @@ import static lol.wilkyy.matoCore.utils.Msg.p;
 
 /**
  * /vanish: hides you, also in the player list, from everyone without "matocore.vanish.see".
+ * Those players see a leave line when you hide and a join line when you come back.
  * The hidden player has a boss bar, and staff who see them also see a tag in the player list.
  * It is saved with the player, so it stays on after a rejoin. Each server has its own.
  */
@@ -34,10 +40,14 @@ public final class VanishCommand implements Listener {
     private static final String SEE = "matocore.vanish.see";
     /** The usual mark that other plugins look for. */
     private static final String METADATA = "vanished";
+    /** Kusitaisto puts this on players who turned join and leave lines off. A fake line has to respect it too. */
+    private static final NamespacedKey LINES_OFF = new NamespacedKey("kusitaisto", "join_messages_off");
 
     private final JavaPlugin plugin;
     private final NamespacedKey key;
     private final BossBar bar;
+    /** Whether real joins on this server use Minecraft's own line, not a game's. */
+    private boolean vanillaLines;
 
     public VanishCommand(JavaPlugin plugin) {
         this.plugin = plugin;
@@ -68,6 +78,7 @@ public final class VanishCommand implements Listener {
                         self.getPersistentDataContainer().remove(key);
                     }
                     apply(self, on);
+                    fakeLine(self, on);
                     Msg.send(self, on ? "vanish-on" : "vanish-off");
                     return 1;
                 })
@@ -102,9 +113,32 @@ public final class VanishCommand implements Listener {
         }
     }
 
+    /** Has to look just like the real line, or it gives the player away. Staff who can see them don't get it. */
+    private void fakeLine(Player about, boolean leaving) {
+        Component line;
+        if (vanillaLines) {
+            Component name = PaperAdventure.asAdventure(((CraftPlayer) about).getHandle().getDisplayName());
+            line = Component.translatable(leaving ? "multiplayer.player.left" : "multiplayer.player.joined",
+                    NamedTextColor.YELLOW, name);
+        } else {
+            line = Msg.get(leaving ? "vanish-leave" : "vanish-join", p("player", about.getName()));
+        }
+        for (Player viewer : Bukkit.getOnlinePlayers()) {
+            if (!viewer.equals(about) && !viewer.hasPermission(SEE)
+                    && !viewer.getPersistentDataContainer().has(LINES_OFF, PersistentDataType.BYTE)) {
+                viewer.sendMessage(line);
+            }
+        }
+    }
+
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onJoin(PlayerJoinEvent event) {
         Player joined = event.getPlayer();
+        // The games set their own line before this. Null says nothing about the style.
+        if (event.joinMessage() != null) {
+            vanillaLines = event.joinMessage() instanceof TranslatableComponent line
+                    && line.key().startsWith("multiplayer.player.joined");
+        }
         if (!joined.hasPermission(SEE)) {
             for (Player other : Bukkit.getOnlinePlayers()) {
                 if (!other.equals(joined) && isVanished(other)) {

@@ -3,6 +3,7 @@ package lol.wilkyy.matoCore;
 import io.papermc.paper.command.brigadier.Commands;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import lol.wilkyy.matoCore.commands.BackCommand;
+import lol.wilkyy.matoCore.commands.CenterCommand;
 import lol.wilkyy.matoCore.commands.GamemodeCommands;
 import lol.wilkyy.matoCore.commands.GiveCommand;
 import lol.wilkyy.matoCore.commands.InvseeCommand;
@@ -40,6 +41,7 @@ public final class MatoCore extends JavaPlugin implements Listener {
             TpCommand.register(registrar);
             PlayerCommands.register(registrar);
             StaffCommands.register(registrar);
+            CenterCommand.register(registrar);
             back.register(registrar);
             invsee.register(registrar);
             vanish.register(registrar);

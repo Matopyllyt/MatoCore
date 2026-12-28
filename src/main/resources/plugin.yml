@@ -77,6 +77,9 @@ permissions:
   matocore.back:
     description: /back - Returns to where you were before a teleport or a death.
     default: op
+  matocore.center:
+    description: /center - Moves you to the middle of the block and straightens your view.
+    default: op
   matocore.vanish:
     description: /vanish - Hides you from other players.
     default: op

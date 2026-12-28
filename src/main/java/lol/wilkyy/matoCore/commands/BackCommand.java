@@ -45,11 +45,16 @@ public final class BackCommand implements Listener {
         return 1;
     }
 
-    /** Commands and plugins only: not ender pearls, portals and so on. */
+    /** Commands and plugins only: not ender pearls, portals and so on. A step, like /center, doesn't count. */
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onTeleport(PlayerTeleportEvent event) {
+        Location from = event.getFrom();
+        Location to = event.getTo();
+        if (from.getWorld().equals(to.getWorld()) && from.distanceSquared(to) < 2) {
+            return;
+        }
         if (event.getCause() == TeleportCause.COMMAND || event.getCause() == TeleportCause.PLUGIN) {
-            places.put(event.getPlayer().getUniqueId(), event.getFrom().clone());
+            places.put(event.getPlayer().getUniqueId(), from.clone());
         }
     }
 
