@@ -15,8 +15,10 @@ import lol.wilkyy.matoCore.commands.SettingsCommand;
 import lol.wilkyy.matoCore.commands.SpeedCommand;
 import lol.wilkyy.matoCore.commands.StaffCommands;
 import lol.wilkyy.matoCore.commands.TpCommand;
+import lol.wilkyy.matoCore.commands.TrimCommand;
 import lol.wilkyy.matoCore.commands.VanishCommand;
 import lol.wilkyy.matoCore.settings.Settings;
+import lol.wilkyy.matoCore.trims.Trims;
 import lol.wilkyy.matoCore.utils.MatopyllyMenu;
 import lol.wilkyy.matoCore.utils.Msg;
 import org.bukkit.event.EventHandler;
@@ -43,7 +45,8 @@ public final class MatoCore extends JavaPlugin implements Listener {
         achievements = new Achievements(this, menus, vanish::isVanished);
         Settings settings = new Settings(this, menus);
         oldCombat = new OldCombat(this);
-        for (Listener listener : new Listener[]{this, menus, settings, back, invsee, vanish, achievements, oldCombat}) {
+        for (Listener listener : new Listener[]{this, menus, settings, back, invsee, vanish, achievements, oldCombat,
+                new Trims(this, menus)}) {
             getServer().getPluginManager().registerEvents(listener, this);
         }
 
@@ -58,6 +61,7 @@ public final class MatoCore extends JavaPlugin implements Listener {
             CenterCommand.register(registrar);
             AchievementsCommand.register(registrar, achievements);
             SettingsCommand.register(registrar, settings);
+            TrimCommand.register(registrar);
             back.register(registrar);
             invsee.register(registrar);
             vanish.register(registrar);

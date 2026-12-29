@@ -4,7 +4,7 @@ version: '${version}'
 main: lol.wilkyy.matoCore.MatoCore
 api-version: '26.3'
 load: POSTWORLD
-# The games and MatoHub use its 1.8 combat, so they start after it.
+# The games and MatoHub use its 1.8 combat and trims, so they start after it.
 softdepend: [ TAB, LuckPerms ]
 
 authors: [ wilkyy ]
@@ -102,6 +102,9 @@ permissions:
   matocore.settings:
     description: /settings - Your own settings.
     default: true
+  kusitaisto.vip:
+    description: MATO rank perks (LuckPerms group "mato"; "matopylly" inherits it) - /trim. Named so since it was only on Kusitaisto.
+    default: false
   matocore.broadcast:
     description: /broadcast - Sends a message to everyone on this server.
     default: op

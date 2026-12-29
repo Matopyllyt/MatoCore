@@ -25,6 +25,7 @@ public final class Msg {
             "god-off", MatopyllyCues.TOGGLE_OFF,
             "heal", MatopyllyCues.HEAL,
             "tphere-target", MatopyllyCues.TELEPORT,
+            "trim-vip-only", MatopyllyCues.DENIED,
             "back", MatopyllyCues.TELEPORT);
 
     private static JavaPlugin plugin;
