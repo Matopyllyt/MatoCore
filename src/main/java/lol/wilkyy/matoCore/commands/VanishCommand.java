@@ -2,6 +2,7 @@ package lol.wilkyy.matoCore.commands;
 
 import io.papermc.paper.adventure.PaperAdventure;
 import io.papermc.paper.command.brigadier.Commands;
+import lol.wilkyy.matoCore.settings.Setting;
 import lol.wilkyy.matoCore.utils.Msg;
 import lol.wilkyy.matoCore.utils.TabTag;
 import lol.wilkyy.matoCore.utils.VanishStore;
@@ -10,7 +11,6 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.TranslatableComponent;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
-import org.bukkit.NamespacedKey;
 import org.bukkit.craftbukkit.entity.CraftPlayer;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -25,7 +25,6 @@ import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.metadata.FixedMetadataValue;
-import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.HashSet;
@@ -45,8 +44,6 @@ public final class VanishCommand implements Listener {
     private static final String SEE = "matocore.vanish.see";
     /** The usual mark that other plugins look for. */
     private static final String METADATA = "vanished";
-    /** Kusitaisto puts this on players who turned join and leave lines off. A fake line has to respect it too. */
-    private static final NamespacedKey LINES_OFF = new NamespacedKey("kusitaisto", "join_messages_off");
 
     private final JavaPlugin plugin;
     private final VanishStore store;
@@ -132,8 +129,7 @@ public final class VanishCommand implements Listener {
             line = Msg.get(leaving ? "vanish-leave" : "vanish-join", p("player", about.getName()));
         }
         for (Player viewer : Bukkit.getOnlinePlayers()) {
-            if (!viewer.equals(about) && !viewer.hasPermission(SEE)
-                    && !viewer.getPersistentDataContainer().has(LINES_OFF, PersistentDataType.BYTE)) {
+            if (!viewer.equals(about) && !viewer.hasPermission(SEE) && Setting.JOIN_MESSAGES.isOn(viewer)) {
                 viewer.sendMessage(line);
             }
         }

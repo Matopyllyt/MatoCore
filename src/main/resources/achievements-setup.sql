@@ -24,7 +24,7 @@ CREATE TABLE IF NOT EXISTS matocore_achievements (
   title VARCHAR(64) NOT NULL COMMENT '20 characters at most, or the pop-up wraps it',
   description VARCHAR(255) NOT NULL DEFAULT '' COMMENT 'What to do',
   rarity ENUM('task', 'goal', 'challenge') NOT NULL DEFAULT 'task' COMMENT 'goal and challenge are told to everyone on the server',
-  ranks VARCHAR(255) NULL COMMENT 'Given for one of these LuckPerms groups, with commas between them',
+  ranks VARCHAR(255) NULL COMMENT 'For having one of these LuckPerms groups, with commas between them. Lost with the group',
   joined_before DATE NULL COMMENT 'Given for coming to the lobby the first time before this day',
   FOREIGN KEY (category) REFERENCES matocore_achievement_categories (id) ON UPDATE CASCADE
 ) DEFAULT CHARSET = utf8mb4;

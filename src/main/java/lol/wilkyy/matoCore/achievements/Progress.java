@@ -22,12 +22,18 @@ final class Progress {
         }
     }
 
-    long saved(String name) {
+    /** Null when they don't have it anymore. */
+    Long saved(String name) {
         return done.get(name.substring(DONE.length()));
     }
 
     void finish(Achievement achievement, long day) {
         done.put(achievement.id(), day);
+        unsaved.add(DONE + achievement.id());
+    }
+
+    void remove(Achievement achievement) {
+        done.remove(achievement.id());
         unsaved.add(DONE + achievement.id());
     }
 

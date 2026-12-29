@@ -26,7 +26,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Predicate;
 
-/** Gives players their achievements when they join the lobby, and shows the menu. */
+/** Checks a player's achievements at every lobby join: gives new ones, takes away lost ones. Also shows the menu. */
 public final class Achievements implements Listener {
 
     /** Nothing is given while the player's screen is still loading. */
@@ -39,13 +39,14 @@ public final class Achievements implements Listener {
     private final ProgressStore store;
     /** Null until the database has been read. */
     private volatile List<Category> categories;
-    private final MatopyllyMenu.Host menus = Msg.menus();
+    private final MatopyllyMenu.Host menus;
     /** Everyone online. */
     private final Map<UUID, Progress> players = new HashMap<>();
 
     /** {@code hidden}: vanished players, whose achievements nobody else hears of. */
-    public Achievements(JavaPlugin plugin, Predicate<Player> hidden) {
+    public Achievements(JavaPlugin plugin, MatopyllyMenu.Host menus, Predicate<Player> hidden) {
         this.plugin = plugin;
+        this.menus = menus;
         this.hidden = hidden;
         store = new ProgressStore(plugin);
         AchievementDatabase database = new AchievementDatabase(plugin);
@@ -62,7 +63,6 @@ public final class Achievements implements Listener {
         } else {
             plugin.getLogger().info("No achievements: this server has no LUCKPERMS_DATA_ADDRESS, so it doesn't know the database");
         }
-        Bukkit.getPluginManager().registerEvents(menus, plugin);
     }
 
     /** Shows {@code owner}'s achievements to {@code viewer}. */
@@ -77,7 +77,6 @@ public final class Achievements implements Listener {
 
     /** When the server stops: waits a moment for the database. */
     public void stop() {
-        menus.closeAll();
         CompletableFuture.allOf(Bukkit.getOnlinePlayers().stream().filter(player -> players.containsKey(player.getUniqueId()))
                 .map(player -> store.save(player, players.get(player.getUniqueId())))
                 .toArray(CompletableFuture[]::new)).completeOnTimeout(null, 5, TimeUnit.SECONDS).join();
@@ -115,11 +114,13 @@ public final class Achievements implements Listener {
         if (categories == null) {
             return;
         }
-        List<Achievement> reached = categories.stream().flatMap(category -> category.achievements().stream())
-                .filter(a -> !progress.has(a) && a.joinCheck().passes(player)).toList();
+        List<Achievement> all = categories.stream().flatMap(category -> category.achievements().stream()).toList();
+        List<Achievement> reached = all.stream().filter(a -> !progress.has(a) && a.joinCheck().passes(player)).toList();
+        // Taken away without a word
+        all.stream().filter(a -> progress.has(a) && a.joinCheck().lost(player, progress.done.get(a.id()))).forEach(progress::remove);
+        reached.forEach(a -> progress.finish(a, LocalDate.now().toEpochDay()));
+        store.save(player, progress);
         if (!reached.isEmpty()) {
-            reached.forEach(a -> progress.finish(a, LocalDate.now().toEpochDay()));
-            store.save(player, progress);
             tell(player, reached);
         }
     }

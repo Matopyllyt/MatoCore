@@ -10,10 +10,13 @@ import lol.wilkyy.matoCore.commands.GamemodeCommands;
 import lol.wilkyy.matoCore.commands.GiveCommand;
 import lol.wilkyy.matoCore.commands.InvseeCommand;
 import lol.wilkyy.matoCore.commands.PlayerCommands;
+import lol.wilkyy.matoCore.commands.SettingsCommand;
 import lol.wilkyy.matoCore.commands.SpeedCommand;
 import lol.wilkyy.matoCore.commands.StaffCommands;
 import lol.wilkyy.matoCore.commands.TpCommand;
 import lol.wilkyy.matoCore.commands.VanishCommand;
+import lol.wilkyy.matoCore.settings.Settings;
+import lol.wilkyy.matoCore.utils.MatopyllyMenu;
 import lol.wilkyy.matoCore.utils.Msg;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -24,6 +27,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 public final class MatoCore extends JavaPlugin implements Listener {
 
     private Achievements achievements;
+    private MatopyllyMenu.Host menus;
 
     @Override
     public void onEnable() {
@@ -33,8 +37,10 @@ public final class MatoCore extends JavaPlugin implements Listener {
         BackCommand back = new BackCommand();
         InvseeCommand invsee = new InvseeCommand();
         VanishCommand vanish = new VanishCommand(this);
-        achievements = new Achievements(this, vanish::isVanished);
-        for (Listener listener : new Listener[]{this, back, invsee, vanish, achievements}) {
+        menus = Msg.menus(); // one for the whole plugin: two would both run every click
+        achievements = new Achievements(this, menus, vanish::isVanished);
+        Settings settings = new Settings(this, menus);
+        for (Listener listener : new Listener[]{this, menus, settings, back, invsee, vanish, achievements}) {
             getServer().getPluginManager().registerEvents(listener, this);
         }
 
@@ -48,6 +54,7 @@ public final class MatoCore extends JavaPlugin implements Listener {
             StaffCommands.register(registrar);
             CenterCommand.register(registrar);
             AchievementsCommand.register(registrar, achievements);
+            SettingsCommand.register(registrar, settings);
             back.register(registrar);
             invsee.register(registrar);
             vanish.register(registrar);
@@ -56,6 +63,9 @@ public final class MatoCore extends JavaPlugin implements Listener {
 
     @Override
     public void onDisable() {
+        if (menus != null) {
+            menus.closeAll();
+        }
         if (achievements != null) {
             achievements.stop();
         }

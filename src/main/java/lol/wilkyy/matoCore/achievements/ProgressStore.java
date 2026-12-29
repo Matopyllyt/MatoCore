@@ -56,7 +56,13 @@ final class ProgressStore {
             return Shared.save(plugin, player, progress, names);
         }
         for (String name : names) {
-            player.getPersistentDataContainer().set(new NamespacedKey(plugin, name), PersistentDataType.LONG, progress.saved(name));
+            NamespacedKey key = new NamespacedKey(plugin, name);
+            Long value = progress.saved(name);
+            if (value == null) {
+                player.getPersistentDataContainer().remove(key);
+            } else {
+                player.getPersistentDataContainer().set(key, PersistentDataType.LONG, value);
+            }
         }
         return CompletableFuture.completedFuture(null);
     }
@@ -97,7 +103,10 @@ final class ProgressStore {
             names.forEach(name -> keys.add(PREFIX + name));
             user.data().clear(node -> node instanceof MetaNode meta && keys.contains(meta.getMetaKey()));
             for (String name : names) {
-                user.data().add(MetaNode.builder(PREFIX + name, String.valueOf(progress.saved(name))).build());
+                Long value = progress.saved(name);
+                if (value != null) {
+                    user.data().add(MetaNode.builder(PREFIX + name, String.valueOf(value)).build());
+                }
             }
             return luckPerms.getUserManager().saveUser(user).exceptionally(error -> {
                 plugin.getLogger().log(Level.WARNING, "Could not save achievements for " + player.getName(), error);

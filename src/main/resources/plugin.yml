@@ -98,6 +98,9 @@ permissions:
   matocore.achievements.others:
     description: /achievements <player>.
     default: op
+  matocore.settings:
+    description: /settings - Your own settings.
+    default: true
   matocore.broadcast:
     description: /broadcast - Sends a message to everyone on this server.
     default: op

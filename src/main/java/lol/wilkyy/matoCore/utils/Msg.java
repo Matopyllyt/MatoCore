@@ -64,6 +64,11 @@ public final class Msg {
         CUES.play(to, cue);
     }
 
+    /** Turns our sounds on or off for the player. Call it when they join and when they change the setting. */
+    public static void sounds(Player player, boolean on) {
+        CUES.levels(player, on ? 1f : 0f, on ? 1f : 0f);
+    }
+
     /** Runs our menus, with these texts and sounds. The caller registers it and closes its menus at the end. */
     public static MatopyllyMenu.Host menus() {
         return new MatopyllyMenu.Host(plugin, CUES, (player, key, values) -> get(key, values));

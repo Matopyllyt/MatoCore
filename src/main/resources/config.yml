@@ -84,6 +84,25 @@ messages:
   achievements-empty: "<#FFFFFF>Ei vielä saavutuksia"
   achievements-empty-hint: "<!i><#D4D4D4>Avaa luokka, niin näet miten niitä saa."
 
+  # Settings menu (/settings): each setting's name and what it does. A game's own settings show only on its server.
+  settings-title: "Asetukset"
+  setting-name-on: "<#FFFFFF><setting></#FFFFFF>"
+  setting-name-off: "<#9A9A9A><setting></#9A9A9A>"
+  setting-on: "<!i><#D4D4D4><#62E36A>⏻</#62E36A> Päällä"
+  setting-off: "<!i><#9A9A9A>⏻ Pois päältä"
+  setting-toggle: "<!i><#9A9A9A><#5AB4FF>☞</#5AB4FF> Klikkaa vaihtaaksesi"
+  setting-not-saved: "<#D4D4D4><#FF9F2E>⚠</#FF9F2E> Muutosta ei voitu tallentaa. Se ei siirry muille palvelimille."
+  setting-sounds: "Äänet"
+  setting-sounds-does: "<!i><#D4D4D4>Viestien, valikoiden ja pelien äänimerkit."
+  setting-join-messages: "Liittymisviestit"
+  setting-join-messages-does: "<!i><#D4D4D4>Kun joku liittyy tai poistuu."
+  setting-sidebar: "Sivupalkki"
+  setting-sidebar-does: "<!i><#D4D4D4>Tilastosi ja kartta näytön reunassa."
+  setting-streak-particles: "Putkien hiukkaset"
+  setting-streak-particles-does: "<!i><#D4D4D4>Renkaat hohtavien pelaajien jaloissa."
+  setting-zone-notices: "Alueilmoitukset"
+  setting-zone-notices-does: "<!i><#D4D4D4>Kun siirryt turva-alueelle tai sieltä pois."
+
   # Used by every menu.
   menu-progress: "<!i><#D4D4D4><#FF9FCB><filled></#FF9FCB><#77717F><empty></#77717F> <#FFFFFF><amount></#FFFFFF>/<#FFFFFF><goal></#FFFFFF>"
   menu-back: "<#FFFFFF>← Takaisin"
