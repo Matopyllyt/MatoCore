@@ -7,6 +7,7 @@ import lol.wilkyy.matoCore.combat.OldCombat;
 import lol.wilkyy.matoCore.commands.AchievementsCommand;
 import lol.wilkyy.matoCore.commands.BackCommand;
 import lol.wilkyy.matoCore.commands.CenterCommand;
+import lol.wilkyy.matoCore.commands.ForcefieldCommand;
 import lol.wilkyy.matoCore.commands.GamemodeCommands;
 import lol.wilkyy.matoCore.commands.GiveCommand;
 import lol.wilkyy.matoCore.commands.InvseeCommand;
@@ -17,10 +18,13 @@ import lol.wilkyy.matoCore.commands.StaffCommands;
 import lol.wilkyy.matoCore.commands.TpCommand;
 import lol.wilkyy.matoCore.commands.TrimCommand;
 import lol.wilkyy.matoCore.commands.VanishCommand;
+import lol.wilkyy.matoCore.friends.FriendMenus;
+import lol.wilkyy.matoCore.joins.JoinMessages;
 import lol.wilkyy.matoCore.settings.Settings;
 import lol.wilkyy.matoCore.trims.Trims;
 import lol.wilkyy.matoCore.utils.MatopyllyMenu;
 import lol.wilkyy.matoCore.utils.Msg;
+import lol.wilkyy.matoCore.utils.PlainLevelOne;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
@@ -37,16 +41,20 @@ public final class MatoCore extends JavaPlugin implements Listener {
     public void onEnable() {
         saveDefaultConfig();
         Msg.start(this);
+        PlainLevelOne.start(this);
 
         BackCommand back = new BackCommand();
         InvseeCommand invsee = new InvseeCommand();
-        VanishCommand vanish = new VanishCommand(this);
+        JoinMessages joins = new JoinMessages(this);
+        VanishCommand vanish = new VanishCommand(this, joins);
+        ForcefieldCommand forcefield = new ForcefieldCommand(this, vanish::isVanished);
         menus = Msg.menus(); // one for the whole plugin: two would both run every click
         achievements = new Achievements(this, menus, vanish::isVanished);
         Settings settings = new Settings(this, menus);
+        new FriendMenus(this, menus, settings);
         oldCombat = new OldCombat(this);
-        for (Listener listener : new Listener[]{this, menus, settings, back, invsee, vanish, achievements, oldCombat,
-                new Trims(this, menus)}) {
+        for (Listener listener : new Listener[]{this, menus, settings, back, invsee, joins, vanish, forcefield,
+                achievements, oldCombat, new Trims(this, menus)}) {
             getServer().getPluginManager().registerEvents(listener, this);
         }
 
@@ -65,11 +73,13 @@ public final class MatoCore extends JavaPlugin implements Listener {
             back.register(registrar);
             invsee.register(registrar);
             vanish.register(registrar);
+            forcefield.register(registrar);
         });
     }
 
     @Override
     public void onDisable() {
+        PlainLevelOne.stop();
         if (menus != null) {
             menus.closeAll();
         }

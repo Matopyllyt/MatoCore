@@ -54,6 +54,12 @@ permissions:
   matocore.god.others:
     description: /god <player>.
     default: op
+  matocore.forcefield:
+    description: /forcefield and /ff - Flings nearby players away from you.
+    default: op
+  matocore.forcefield.others:
+    description: /forcefield <player>.
+    default: op
   matocore.heal:
     description: /heal - Healing, for yourself.
     default: op

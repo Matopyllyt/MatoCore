@@ -1,17 +1,12 @@
 package lol.wilkyy.matoCore.commands;
 
-import io.papermc.paper.adventure.PaperAdventure;
 import io.papermc.paper.command.brigadier.Commands;
-import lol.wilkyy.matoCore.settings.Setting;
+import lol.wilkyy.matoCore.joins.JoinMessages;
 import lol.wilkyy.matoCore.utils.Msg;
 import lol.wilkyy.matoCore.utils.TabTag;
 import lol.wilkyy.matoCore.utils.VanishStore;
 import net.kyori.adventure.bossbar.BossBar;
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.TranslatableComponent;
-import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
-import org.bukkit.craftbukkit.entity.CraftPlayer;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -50,11 +45,11 @@ public final class VanishCommand implements Listener {
     /** Those who are vanished and on this server now. */
     private final Set<UUID> vanished = new HashSet<>();
     private final BossBar bar;
-    /** Whether real joins on this server use Minecraft's own line, not a game's. */
-    private boolean vanillaLines;
+    private final JoinMessages joins;
 
-    public VanishCommand(JavaPlugin plugin) {
+    public VanishCommand(JavaPlugin plugin, JoinMessages joins) {
         this.plugin = plugin;
+        this.joins = joins;
         this.store = new VanishStore(plugin);
         this.bar = BossBar.bossBar(Msg.get("vanish-boss-bar"), 1f, BossBar.Color.RED, BossBar.Overlay.PROGRESS);
         // Again and again for the tag: see TabTag.
@@ -83,7 +78,8 @@ public final class VanishCommand implements Listener {
                     }
                     store.save(self, on);
                     apply(self, on);
-                    fakeLine(self, on);
+                    // Not to staff: they still see the player.
+                    joins.fake(self, on, viewer -> !viewer.hasPermission(SEE));
                     Msg.send(self, on ? "vanish-on" : "vanish-off");
                     return 1;
                 })
@@ -118,31 +114,9 @@ public final class VanishCommand implements Listener {
         }
     }
 
-    /** Has to look just like the real line, or it gives the player away. Staff who can see them don't get it. */
-    private void fakeLine(Player about, boolean leaving) {
-        Component line;
-        if (vanillaLines) {
-            Component name = PaperAdventure.asAdventure(((CraftPlayer) about).getHandle().getDisplayName());
-            line = Component.translatable(leaving ? "multiplayer.player.left" : "multiplayer.player.joined",
-                    NamedTextColor.YELLOW, name);
-        } else {
-            line = Msg.get(leaving ? "vanish-leave" : "vanish-join", p("player", about.getName()));
-        }
-        for (Player viewer : Bukkit.getOnlinePlayers()) {
-            if (!viewer.equals(about) && !viewer.hasPermission(SEE) && Setting.JOIN_MESSAGES.isOn(viewer)) {
-                viewer.sendMessage(line);
-            }
-        }
-    }
-
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onJoin(PlayerJoinEvent event) {
         Player joined = event.getPlayer();
-        // The games set their own line before this. Null says nothing about the style.
-        if (event.joinMessage() != null) {
-            vanillaLines = event.joinMessage() instanceof TranslatableComponent line
-                    && line.key().startsWith("multiplayer.player.joined");
-        }
         if (!joined.hasPermission(SEE)) {
             for (Player other : Bukkit.getOnlinePlayers()) {
                 if (!other.equals(joined) && isVanished(other)) {

@@ -6,6 +6,7 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
+import org.bukkit.Location;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -23,10 +24,15 @@ public final class Msg {
             "fly-off", MatopyllyCues.TOGGLE_OFF,
             "god-on", MatopyllyCues.TOGGLE_ON,
             "god-off", MatopyllyCues.TOGGLE_OFF,
+            "forcefield-on", MatopyllyCues.TOGGLE_ON,
+            "forcefield-off", MatopyllyCues.TOGGLE_OFF,
             "heal", MatopyllyCues.HEAL,
             "tphere-target", MatopyllyCues.TELEPORT,
             "trim-vip-only", MatopyllyCues.DENIED,
             "back", MatopyllyCues.TELEPORT);
+
+    /** How far a sound carries, in blocks. */
+    private static final int HEARING = 16;
 
     private static JavaPlugin plugin;
 
@@ -63,6 +69,11 @@ public final class Msg {
 
     public static void cue(Audience to, Cue cue) {
         CUES.play(to, cue);
+    }
+
+    /** Plays the cue at a place, for everyone who is near enough to hear it. */
+    public static void cueAt(Location at, Cue cue) {
+        CUES.playAt(() -> Audience.audience(at.getNearbyPlayers(HEARING)), at.x(), at.y(), at.z(), cue);
     }
 
     /** Turns our sounds on or off for the player. Call it when they join and when they change the setting. */

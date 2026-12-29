@@ -13,6 +13,12 @@ import org.bukkit.persistence.PersistentDataType;
 public enum Setting {
     SOUNDS(null, "sounds", Material.MUSIC_DISC_CREATOR),
     JOIN_MESSAGES(null, "join-messages", Material.OAK_DOOR),
+    /** MatoProxy has /msg and follows this one. */
+    PRIVATE_MESSAGES(null, "private-messages", Material.WRITABLE_BOOK),
+    /** The proxy has the friends and parties too: MatoFriends follows these three. */
+    FRIEND_REQUESTS(null, "friend-requests", Material.PAPER),
+    FRIEND_ONLINE(null, "friend-online", Material.BELL),
+    PARTY_INVITES(null, "party-invites", Material.NAME_TAG),
     // Three to a game at most: they share a row
     SIDEBAR("kusitaisto", "sidebar", Material.OAK_SIGN),
     STREAK_PARTICLES("kusitaisto", "streak-particles", Material.BLAZE_POWDER),

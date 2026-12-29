@@ -1,6 +1,5 @@
 package lol.wilkyy.matoCore.utils;
 
-import net.luckperms.api.LuckPerms;
 import net.luckperms.api.LuckPermsProvider;
 import net.luckperms.api.model.data.DataMutateResult;
 import net.luckperms.api.model.user.User;
@@ -16,7 +15,8 @@ import java.util.logging.Level;
 
 /**
  * Remembers who is vanished. With LuckPerms it is saved with the player's rank, in the database that all
- * servers share, so it follows the player. Without LuckPerms each server remembers its own.
+ * servers share, so it follows the player. MatoProxy reads it there too. Without LuckPerms each server remembers
+ * its own.
  */
 public final class VanishStore {
 
@@ -68,15 +68,14 @@ public final class VanishStore {
         }
 
         static void save(JavaPlugin plugin, Player player, boolean vanished) {
-            LuckPerms luckPerms = LuckPermsProvider.get();
-            User user = luckPerms.getUserManager().getUser(player.getUniqueId());
+            User user = LuckPermsProvider.get().getUserManager().getUser(player.getUniqueId());
             if (user == null) {
                 failed(plugin, player, null);
                 return;
             }
             DataMutateResult changed = vanished ? user.data().add(VANISHED) : user.data().remove(VANISHED);
             if (changed.wasSuccessful()) {
-                luckPerms.getUserManager().saveUser(user).whenComplete((done, error) -> {
+                SharedUser.save(user).whenComplete((done, error) -> {
                     if (error != null) {
                         failed(plugin, player, error);
                     }

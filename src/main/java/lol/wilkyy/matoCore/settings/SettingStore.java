@@ -1,7 +1,7 @@
 package lol.wilkyy.matoCore.settings;
 
 import lol.wilkyy.matoCore.utils.Msg;
-import net.luckperms.api.LuckPerms;
+import lol.wilkyy.matoCore.utils.SharedUser;
 import net.luckperms.api.LuckPermsProvider;
 import net.luckperms.api.model.user.User;
 import net.luckperms.api.node.NodeEqualityPredicate;
@@ -15,7 +15,8 @@ import java.util.logging.Level;
 
 /**
  * Saves the settings that every server has where vanish is saved too: with LuckPerms in the database that all
- * servers share, without it on this server only. A game's own settings are always saved on its server only.
+ * servers share (MatoProxy reads them there too), without it on this server only. A game's own settings are always
+ * saved on its server only.
  */
 final class SettingStore {
 
@@ -84,14 +85,13 @@ final class SettingStore {
         }
 
         static void save(JavaPlugin plugin, Player player, Setting setting, boolean on) {
-            LuckPerms luckPerms = LuckPermsProvider.get();
-            User user = luckPerms.getUserManager().getUser(player.getUniqueId());
+            User user = LuckPermsProvider.get().getUserManager().getUser(player.getUniqueId());
             if (user == null) {
                 failed(plugin, player, null);
                 return;
             }
             if ((on ? user.data().remove(off(setting)) : user.data().add(off(setting))).wasSuccessful()) {
-                luckPerms.getUserManager().saveUser(user).whenComplete((done, error) -> {
+                SharedUser.save(user).whenComplete((done, error) -> {
                     if (error != null) {
                         failed(plugin, player, error);
                     }
