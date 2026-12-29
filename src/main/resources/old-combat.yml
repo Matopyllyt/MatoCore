@@ -1,0 +1,52 @@
+# 1.8 combat, the same on every server. This file is only read from inside MatoCore's jar: no server has a copy of
+# its own. To change something, change it here, build MatoCore and put the same jar on every server.
+
+# No attack cooldown: the attack speed is so high that every hit is full strength.
+no-attack-cooldown: true
+attack-speed: 1024
+# No sweep attacks.
+no-sweep: true
+# Hits on players work as in 1.8: crits also while sprinting, no attack sounds or sweeps, and for
+# half a second after a hit only a stronger one counts, without a second push.
+old-attacks: true
+# How much bigger the hitbox is on every side when hit with a sword, in blocks. 1.8: 0.1.
+hitbox-margin: 0.1
+# Sword damage in half hearts, as in 1.8 (copper and netherite did not exist).
+sword-damage:
+  enabled: true
+  wooden_sword: 5
+  golden_sword: 5
+  stone_sword: 6
+  copper_sword: 6
+  iron_sword: 7
+  diamond_sword: 8
+  netherite_sword: 9
+# Hold right click with a sword to block: you take (damage + 1) / 2, from any direction.
+sword-blocking: true
+# 1.8 knockback: also while in the air; sprint hits push further and a bit up.
+knockback:
+  enabled: true
+  horizontal: 0.4
+  vertical: 0.4
+  vertical-limit: 0.4
+  extra-horizontal: 0.5
+  extra-vertical: 0.1
+  # The fishing rod's hook pushes the player it hits.
+  fishing-hook: true
+# 1.8 armour: each armour point blocks 4 % of the damage, toughness does nothing.
+old-armour: true
+# 1.8 healing: 1 health (half a heart) every 80 ticks while fed, no fast saturation healing.
+old-regen:
+  enabled: true
+  interval-ticks: 80
+# No offhand (F key and the offhand slot do nothing), except in creative.
+no-offhand: true
+
+# What a game has its own numbers for, by the name of its plugin. Anything above can be here.
+games:
+  ruudukkotaisto:
+    # As in the original game.
+    sword-damage:
+      wooden_sword: 4
+      iron_sword: 6
+      diamond_sword: 7

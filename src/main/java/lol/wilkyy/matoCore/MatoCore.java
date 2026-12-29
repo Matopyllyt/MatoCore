@@ -3,6 +3,7 @@ package lol.wilkyy.matoCore;
 import io.papermc.paper.command.brigadier.Commands;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import lol.wilkyy.matoCore.achievements.Achievements;
+import lol.wilkyy.matoCore.combat.OldCombat;
 import lol.wilkyy.matoCore.commands.AchievementsCommand;
 import lol.wilkyy.matoCore.commands.BackCommand;
 import lol.wilkyy.matoCore.commands.CenterCommand;
@@ -27,6 +28,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 public final class MatoCore extends JavaPlugin implements Listener {
 
     private Achievements achievements;
+    private OldCombat oldCombat;
     private MatopyllyMenu.Host menus;
 
     @Override
@@ -40,7 +42,8 @@ public final class MatoCore extends JavaPlugin implements Listener {
         menus = Msg.menus(); // one for the whole plugin: two would both run every click
         achievements = new Achievements(this, menus, vanish::isVanished);
         Settings settings = new Settings(this, menus);
-        for (Listener listener : new Listener[]{this, menus, settings, back, invsee, vanish, achievements}) {
+        oldCombat = new OldCombat(this);
+        for (Listener listener : new Listener[]{this, menus, settings, back, invsee, vanish, achievements, oldCombat}) {
             getServer().getPluginManager().registerEvents(listener, this);
         }
 
@@ -68,6 +71,9 @@ public final class MatoCore extends JavaPlugin implements Listener {
         }
         if (achievements != null) {
             achievements.stop();
+        }
+        if (oldCombat != null) {
+            oldCombat.stop();
         }
     }
 
