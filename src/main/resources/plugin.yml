@@ -5,7 +5,7 @@ main: lol.wilkyy.matoCore.MatoCore
 api-version: '26.3'
 load: POSTWORLD
 # The games and MatoHub use its 1.8 combat and trims, so they start after it.
-softdepend: [ TAB, LuckPerms ]
+softdepend: [ TAB, LuckPerms, PlaceholderAPI ]
 
 authors: [ wilkyy ]
 
@@ -109,8 +109,20 @@ permissions:
     description: /settings - Your own settings.
     default: true
   kusitaisto.vip:
-    description: MATO rank perks (LuckPerms group "mato"; "matopylly" inherits it) - /trim. Named so since it was only on Kusitaisto.
+    description: MATO rank perks (LuckPerms group "mato"; "matopylly" inherits it) - /trim and /glow. Named so since it was only on Kusitaisto.
     default: false
+  matocore.glow.server:
+    description: /glow server - Turns the MATO players' glow on or off for everyone on this server.
+    default: op
+  matocore.playtimetop:
+    description: /playtimetop - Who has played the most.
+    default: true
+  matocore.level:
+    description: /taso - Your levels.
+    default: true
+  matocore.level.others:
+    description: /taso <player>.
+    default: true
   matocore.broadcast:
     description: /broadcast - Sends a message to everyone on this server.
     default: op

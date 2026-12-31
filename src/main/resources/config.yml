@@ -8,6 +8,23 @@
 #   kusitaisto: "Kusitaisto"
 games: {}
 
+# Whether MATO players glow on this server. "/glow server" changes it at once. Each of them can turn their own glow off
+# with /glow. Keep it off on Kusitaisto: there a glow means a bounty.
+vip-glow: false
+
+# Levels, the same on the whole network. The experience is in the shared database, and what a player does for it is in
+# each game's own plugin. These should be the same on every server, or a player's level changes when they switch.
+# highest: the last level. first: the experience that level 2 takes. more: how much more each level takes than the one before.
+# name: what players see. "level-up" below adds "si" to it.
+levels:
+  # From the experience of all the games together.
+  network: { name: "Taso", highest: 100, first: 100, more: 50 }
+  games:
+    kusitaisto: { name: "Kusitaistotaso", highest: 100, first: 50, more: 25 }
+    ruudukkotaisto: { name: "Ruudukkotaso", highest: 100, first: 50, more: 25 }
+    # The same as "kalastus: levels:" in MatoHub's config.yml. Change both.
+    kalastus: { name: "Kalastustaso", highest: 30, first: 30, more: 20 }
+
 messages:
   broadcast: "<#D4D4D4><#FF9FCB>◆</#FF9FCB> <b><#FFFFFF>Matoja</#FFFFFF></b> <#77717F>»</#77717F> <message>"
 
@@ -243,6 +260,44 @@ messages:
 
   # Armour trims (/trim), for MATO players.
   trim-title: "Haarniskan koristeet"
+  # The MATO players' glow (/glow).
+  glow-on: "<#D4D4D4><#62E36A>✔</#62E36A> Hohtosi on nyt <#FFFFFF>päällä</#FFFFFF>."
+  glow-off: "<#D4D4D4><#62E36A>✔</#62E36A> Hohtosi on nyt <#FFFFFF>pois päältä</#FFFFFF>."
+  glow-vip-only: "<#D4D4D4><#FF5C5C>✘</#FF5C5C> Hohto on MATO-pelaajille."
+  glow-not-here: "<#D4D4D4><#5AB4FF>ℹ</#5AB4FF> Hohto ei ole käytössä tällä palvelimella."
+  glow-server-on: "<#D4D4D4><#62E36A>✔</#62E36A> MATO-pelaajien hohto on nyt <#FFFFFF>päällä</#FFFFFF> tällä palvelimella."
+  glow-server-off: "<#D4D4D4><#62E36A>✔</#62E36A> MATO-pelaajien hohto on nyt <#FFFFFF>pois päältä</#FFFFFF> tällä palvelimella."
+  glow-server-not-saved: "<#D4D4D4><#FF9F2E>⚠</#FF9F2E> Muutosta ei voitu tallentaa. Se unohtuu, kun palvelin sammuu."
+
+  # Who has played the most (/playtimetop). The rows are also hologram lines: %matocore_playtime_1% to
+  # %matocore_playtime_10%, %matocore_playtime_updated% and %matocore_playtime_own%.
+  playtime-top-header: "<#D4D4D4><#FF9FCB>◆</#FF9FCB> <b><#FFFFFF>Eniten pelanneet</#FFFFFF></b>"
+  playtime-top-row: "<#D4D4D4><#9A9A9A><rank>.</#9A9A9A> <#FFFFFF><player></#FFFFFF> <#77717F>·</#77717F> <#FFFFFF><time></#FFFFFF>"
+  playtime-top-own: "<#D4D4D4>Sinä: <#9A9A9A><rank>.</#9A9A9A> <#FFFFFF><player></#FFFFFF> <#77717F>·</#77717F> <#FFFFFF><time></#FFFFFF>"
+  playtime-top-own-none: "<#9A9A9A>Sinulla ei ole vielä peliaikaa."
+  playtime-top-row-empty: "<#9A9A9A><rank>. Tyhjä"
+  playtime-top-updated: "<#9A9A9A>⌚ Päivitetty <time> sitten"
+  playtime-top-loading: "<#D4D4D4><#FF9F2E>⏳</#FF9F2E> Ladataan…"
+  playtime-top-empty: "<#D4D4D4><#5AB4FF>ℹ</#5AB4FF> Listalla ei ole vielä ketään."
+  playtime-top-unavailable: "<#D4D4D4><#FF5C5C>✘</#FF5C5C> Peliaikoja ei voitu hakea. Yritä pian uudelleen."
+
+  # Levels (/taso). Also placeholders: %matocore_level% and, for each game, %matocore_level_kusitaisto%.
+  level-up: "<#D4D4D4><#62E36A>✔</#62E36A> <name>si on nyt <#FFFFFF><level></#FFFFFF>."
+  levels-header: "<#D4D4D4><#FF9FCB>◆</#FF9FCB> <b><#FFFFFF>Tasosi</#FFFFFF></b>"
+  levels-header-other: "<#D4D4D4><#FF9FCB>◆</#FF9FCB> <b><#FFFFFF>Tasot</#FFFFFF></b> <#77717F>·</#77717F> <#FFFFFF><player></#FFFFFF>"
+  levels-row: "<#D4D4D4><name> <#FFFFFF><level></#FFFFFF> <#80FF20><filled></#80FF20><#77717F><empty></#77717F> <#80FF20><amount></#80FF20>/<#80FF20><goal> XP</#80FF20>"
+  levels-row-highest: "<#D4D4D4><name> <#FFFFFF><level></#FFFFFF> <#77717F>·</#77717F> <#62E36A>✔</#62E36A> Korkein taso"
+  levels-no-player: "<#D4D4D4><#FF5C5C>✘</#FF5C5C> Pelaajaa <#FFFFFF><player></#FFFFFF> ei löytynyt."
+  levels-unavailable: "<#D4D4D4><#FF5C5C>✘</#FF5C5C> Tasoja ei voitu hakea. Yritä pian uudelleen."
+
+  # Used by every list with pages.
+  list-footer: "<#D4D4D4><previous> <#9A9A9A>Sivu <#FFFFFF><page></#FFFFFF> / <#FFFFFF><pages></#FFFFFF></#9A9A9A> <next>"
+  list-previous: "<turn><hover:show_text:'<#FFFFFF>Edellinen sivu<br><#9A9A9A><command>'><#FF9FCB>[◀ Edellinen]</#FF9FCB></hover></turn>"
+  list-previous-off: "<#77717F>[◀ Edellinen]</#77717F>"
+  list-next: "<turn><hover:show_text:'<#FFFFFF>Seuraava sivu<br><#9A9A9A><command>'><#FF9FCB>[Seuraava ▶]</#FF9FCB></hover></turn>"
+  list-next-off: "<#77717F>[Seuraava ▶]</#77717F>"
+  page-out-of-range: "<#D4D4D4><#FF5C5C>✘</#FF5C5C> Sivua <#FFFFFF><page></#FFFFFF> ei ole. Sivuja on <#FFFFFF><pages></#FFFFFF>."
+
   trim-vip-only: "<#D4D4D4><#FF5C5C>✘</#FF5C5C> Haarniskan koristeet ovat MATO-pelaajille."
   trim-select: "<!i><#9A9A9A><#5AB4FF>☞</#5AB4FF> Klikkaa valitaksesi"
   trim-selected: "<!i><#D4D4D4><#62E36A>✔</#62E36A> Valittu"

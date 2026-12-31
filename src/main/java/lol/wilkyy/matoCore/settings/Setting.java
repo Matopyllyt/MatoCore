@@ -19,6 +19,8 @@ public enum Setting {
     FRIEND_REQUESTS(null, "friend-requests", Material.PAPER),
     FRIEND_ONLINE(null, "friend-online", Material.BELL),
     PARTY_INVITES(null, "party-invites", Material.NAME_TAG),
+    /** Has a command, /glow, and no button: only MATO players have a glow. */
+    GLOW(null, "glow", null),
     // Three to a game at most: they share a row
     SIDEBAR("kusitaisto", "sidebar", Material.OAK_SIGN),
     STREAK_PARTICLES("kusitaisto", "streak-particles", Material.BLAZE_POWDER),
@@ -39,6 +41,10 @@ public enum Setting {
 
     NamespacedKey keyOf(String plugin) {
         return new NamespacedKey(plugin, id.replace('-', '_') + "_off");
+    }
+
+    boolean hasButton() {
+        return icon != null;
     }
 
     boolean everywhere() {

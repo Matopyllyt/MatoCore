@@ -14,22 +14,29 @@ import org.bukkit.plugin.java.JavaPlugin;
 import java.util.Map;
 import java.util.UUID;
 
+import static java.util.Map.entry;
+
 /** Sends the texts of config.yml, each with its Matopylly sound cue. */
 public final class Msg {
 
     private static final MatopyllyCuePlayer CUES = new MatopyllyCuePlayer(MatopyllyCues.PROJECT_VOICE);
     /** Our own lines. The others get their cue from the design language, by key or by status glyph. */
-    private static final Map<String, Cue> OWN_CUES = Map.of(
-            "fly-on", MatopyllyCues.TOGGLE_ON,
-            "fly-off", MatopyllyCues.TOGGLE_OFF,
-            "god-on", MatopyllyCues.TOGGLE_ON,
-            "god-off", MatopyllyCues.TOGGLE_OFF,
-            "forcefield-on", MatopyllyCues.TOGGLE_ON,
-            "forcefield-off", MatopyllyCues.TOGGLE_OFF,
-            "heal", MatopyllyCues.HEAL,
-            "tphere-target", MatopyllyCues.TELEPORT,
-            "trim-vip-only", MatopyllyCues.DENIED,
-            "back", MatopyllyCues.TELEPORT);
+    private static final Map<String, Cue> OWN_CUES = Map.ofEntries(
+            entry("fly-on", MatopyllyCues.TOGGLE_ON),
+            entry("fly-off", MatopyllyCues.TOGGLE_OFF),
+            entry("god-on", MatopyllyCues.TOGGLE_ON),
+            entry("god-off", MatopyllyCues.TOGGLE_OFF),
+            entry("forcefield-on", MatopyllyCues.TOGGLE_ON),
+            entry("forcefield-off", MatopyllyCues.TOGGLE_OFF),
+            entry("glow-on", MatopyllyCues.TOGGLE_ON),
+            entry("glow-off", MatopyllyCues.TOGGLE_OFF),
+            entry("glow-server-on", MatopyllyCues.TOGGLE_ON),
+            entry("glow-server-off", MatopyllyCues.TOGGLE_OFF),
+            entry("glow-vip-only", MatopyllyCues.DENIED),
+            entry("heal", MatopyllyCues.HEAL),
+            entry("tphere-target", MatopyllyCues.TELEPORT),
+            entry("trim-vip-only", MatopyllyCues.DENIED),
+            entry("back", MatopyllyCues.TELEPORT));
 
     /** How far a sound carries, in blocks. */
     private static final int HEARING = 16;

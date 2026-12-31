@@ -2,6 +2,7 @@ package lol.wilkyy.matoCore.achievements;
 
 import lol.wilkyy.matoCore.achievements.Achievement.Category;
 import lol.wilkyy.matoCore.achievements.Achievement.Rarity;
+import lol.wilkyy.matoCore.utils.SharedDatabase;
 import org.bukkit.Material;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -9,7 +10,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
@@ -24,16 +24,13 @@ import java.util.Objects;
 import java.util.stream.Collectors;
 
 /**
- * Reads the achievements from the network's database, the one LuckPerms uses: the servers get its address and login
- * as LUCKPERMS_DATA_... environment variables. Call it off the main thread, and from one thread at a time.
+ * Reads the achievements from the network's database. Call it off the main thread, and from one thread at a time.
  */
 final class AchievementDatabase {
 
     private static final String SETUP = "achievements-setup.sql";
-    private static final int TIMEOUT_MILLIS = 5000;
 
     private final JavaPlugin plugin;
-    private final String address = System.getenv("LUCKPERMS_DATA_ADDRESS");
     /** What was wrong at the last read, so that the console hears of it once. */
     private List<String> problems = List.of();
 
@@ -41,16 +38,11 @@ final class AchievementDatabase {
         this.plugin = plugin;
     }
 
-    /** False on a server that isn't part of the network, such as a test server. */
-    boolean exists() {
-        return address != null;
-    }
-
     /** The categories in order, also the ones without achievements yet. Null when the database can't be read. */
     List<Category> read() {
         List<String> found = new ArrayList<>();
         List<Category> categories = null;
-        try (Connection connection = connect(); Statement statement = connection.createStatement()) {
+        try (Connection connection = SharedDatabase.connect(); Statement statement = connection.createStatement()) {
             setUp(statement);
             categories = read(statement, found);
         } catch (SQLException | IOException e) {
@@ -61,17 +53,6 @@ final class AchievementDatabase {
             problems = found;
         }
         return categories;
-    }
-
-    private Connection connect() throws SQLException {
-        try {
-            Class.forName("com.mysql.cj.jdbc.Driver"); // comes with Paper
-        } catch (ClassNotFoundException e) {
-            throw new SQLException("no database driver", e);
-        }
-        return DriverManager.getConnection("jdbc:mysql://" + address + "/" + System.getenv("LUCKPERMS_DATA_DATABASE")
-                        + "?connectTimeout=" + TIMEOUT_MILLIS + "&socketTimeout=" + TIMEOUT_MILLIS,
-                System.getenv("LUCKPERMS_DATA_USERNAME"), System.getenv("LUCKPERMS_DATA_PASSWORD"));
     }
 
     /** Makes the tables on the network's first start. The lock is for servers that start at the same time. */

@@ -9,6 +9,7 @@ repositories {
     mavenCentral()
     maven("https://repo.papermc.io/repository/maven-public/")
     maven("https://api.modrinth.com/maven")
+    maven("https://repo.extendedclip.com/releases/")
 }
 
 dependencies {
@@ -17,6 +18,8 @@ dependencies {
     compileOnly("net.luckperms:api:5.5")
     // TAB owns the names in the player list. Optional at runtime.
     compileOnly("maven.modrinth:tab-was-taken:6.3.0") { isTransitive = false }
+    // For the playtime leaderboard in holograms. Optional at runtime.
+    compileOnly("me.clip:placeholderapi:2.12.3") { isTransitive = false }
 }
 
 java {

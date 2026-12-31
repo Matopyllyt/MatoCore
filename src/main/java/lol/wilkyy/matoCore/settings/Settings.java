@@ -64,10 +64,15 @@ public final class Settings implements Listener {
     }
 
     private List<MatopyllyMenu.Thing> buttons(MatopyllyMenu menu, Player player, boolean game, Predicate<Setting> which) {
-        return Stream.of(Setting.values()).filter(which).map(setting -> menu.button(icon(player, setting), clicker -> {
+        return Stream.of(Setting.values()).filter(Setting::hasButton).filter(which).map(setting -> menu.button(icon(player, setting), clicker -> {
             change(clicker, setting);
             fill(menu, clicker, game);
         }).silent().state(setting.isOn(player) ? State.CHOSEN : null)).toList();
+    }
+
+    /** For a setting that a command changes. */
+    public void set(Player player, Setting setting, boolean on) {
+        store.set(player, setting, on);
     }
 
     private void change(Player player, Setting setting) {

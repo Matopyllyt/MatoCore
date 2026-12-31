@@ -10,8 +10,11 @@ import lol.wilkyy.matoCore.commands.CenterCommand;
 import lol.wilkyy.matoCore.commands.ForcefieldCommand;
 import lol.wilkyy.matoCore.commands.GamemodeCommands;
 import lol.wilkyy.matoCore.commands.GiveCommand;
+import lol.wilkyy.matoCore.commands.GlowCommand;
 import lol.wilkyy.matoCore.commands.InvseeCommand;
+import lol.wilkyy.matoCore.commands.LevelCommand;
 import lol.wilkyy.matoCore.commands.PlayerCommands;
+import lol.wilkyy.matoCore.commands.PlaytimeTopCommand;
 import lol.wilkyy.matoCore.commands.SettingsCommand;
 import lol.wilkyy.matoCore.commands.SpeedCommand;
 import lol.wilkyy.matoCore.commands.StaffCommands;
@@ -19,7 +22,10 @@ import lol.wilkyy.matoCore.commands.TpCommand;
 import lol.wilkyy.matoCore.commands.TrimCommand;
 import lol.wilkyy.matoCore.commands.VanishCommand;
 import lol.wilkyy.matoCore.friends.FriendMenus;
+import lol.wilkyy.matoCore.glow.Glow;
 import lol.wilkyy.matoCore.joins.JoinMessages;
+import lol.wilkyy.matoCore.levels.Levels;
+import lol.wilkyy.matoCore.playtime.PlaytimeTop;
 import lol.wilkyy.matoCore.settings.Settings;
 import lol.wilkyy.matoCore.trims.Trims;
 import lol.wilkyy.matoCore.utils.MatopyllyMenu;
@@ -35,6 +41,8 @@ public final class MatoCore extends JavaPlugin implements Listener {
 
     private Achievements achievements;
     private OldCombat oldCombat;
+    private Glow glow;
+    private Levels levels;
     private MatopyllyMenu.Host menus;
 
     @Override
@@ -53,8 +61,14 @@ public final class MatoCore extends JavaPlugin implements Listener {
         Settings settings = new Settings(this, menus);
         new FriendMenus(this, menus, settings);
         oldCombat = new OldCombat(this);
+        glow = new Glow(this, settings);
+        levels = new Levels(this);
+        PlaytimeTop playtimeTop = new PlaytimeTop(this);
+        if (getServer().getPluginManager().isPluginEnabled("PlaceholderAPI")) {
+            new Placeholders(playtimeTop).register();
+        }
         for (Listener listener : new Listener[]{this, menus, settings, back, invsee, joins, vanish, forcefield,
-                achievements, oldCombat, new Trims(this, menus)}) {
+                achievements, oldCombat, glow, levels, new Trims(this, menus)}) {
             getServer().getPluginManager().registerEvents(listener, this);
         }
 
@@ -70,6 +84,9 @@ public final class MatoCore extends JavaPlugin implements Listener {
             AchievementsCommand.register(registrar, achievements);
             SettingsCommand.register(registrar, settings);
             TrimCommand.register(registrar);
+            GlowCommand.register(registrar, glow);
+            PlaytimeTopCommand.register(registrar, playtimeTop);
+            LevelCommand.register(registrar, levels);
             back.register(registrar);
             invsee.register(registrar);
             vanish.register(registrar);
@@ -88,6 +105,12 @@ public final class MatoCore extends JavaPlugin implements Listener {
         }
         if (oldCombat != null) {
             oldCombat.stop();
+        }
+        if (glow != null) {
+            glow.stop();
+        }
+        if (levels != null) {
+            levels.stop();
         }
     }
 

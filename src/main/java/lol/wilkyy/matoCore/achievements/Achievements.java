@@ -5,6 +5,7 @@ import lol.wilkyy.matoCore.achievements.Achievement.Rarity;
 import lol.wilkyy.matoCore.utils.MatopyllyCues;
 import lol.wilkyy.matoCore.utils.MatopyllyMenu;
 import lol.wilkyy.matoCore.utils.Msg;
+import lol.wilkyy.matoCore.utils.SharedDatabase;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import org.bukkit.Bukkit;
@@ -49,8 +50,8 @@ public final class Achievements implements Listener {
         this.menus = menus;
         this.hidden = hidden;
         store = new ProgressStore(plugin);
-        AchievementDatabase database = new AchievementDatabase(plugin);
-        if (database.exists()) {
+        if (SharedDatabase.exists()) {
+            AchievementDatabase database = new AchievementDatabase(plugin);
             // The next read waits for the one before it
             Bukkit.getAsyncScheduler().runAtFixedRate(plugin, task -> {
                 synchronized (database) {
