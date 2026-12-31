@@ -1,5 +1,6 @@
 package lol.wilkyy.matoCore;
 
+import lol.wilkyy.matoCore.afk.Afk;
 import lol.wilkyy.matoCore.levels.Levels;
 import lol.wilkyy.matoCore.playtime.PlaytimeTop;
 import me.clip.placeholderapi.expansion.PlaceholderExpansion;
@@ -11,6 +12,7 @@ import org.bukkit.OfflinePlayer;
  * For holograms and sidebars.
  * <ul>
  * <li>Levels, only the number: %matocore_level% is the network level and %matocore_level_kusitaisto% a game's.
+ * <li>%matocore_afk% is true or false.
  * <li>The playtime leaderboard's lines: %matocore_playtime_1% is the first row, %matocore_playtime_2% the next one,
  * %matocore_playtime_updated% is when it was read and %matocore_playtime_own% is the reader's own rank.
  * </ul>
@@ -18,6 +20,7 @@ import org.bukkit.OfflinePlayer;
  */
 final class Placeholders extends PlaceholderExpansion {
 
+    private static final String AFK = "afk";
     private static final String BOARD = "playtime_";
     private static final String LEVEL = "level";
     private static final String GAME_LEVEL = "level_";
@@ -53,6 +56,9 @@ final class Placeholders extends PlaceholderExpansion {
     /** Null when it isn't one of ours. */
     @Override
     public String onRequest(OfflinePlayer reader, String name) {
+        if (name.equals(AFK)) {
+            return String.valueOf(reader != null && Afk.isAfk(reader.getUniqueId()));
+        }
         if (name.equals(LEVEL)) {
             return level(reader == null ? 0 : Levels.network(reader.getUniqueId()));
         }

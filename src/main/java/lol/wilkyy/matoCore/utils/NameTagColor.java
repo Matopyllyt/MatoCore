@@ -1,66 +1,39 @@
-package lol.wilkyy.matoCore.glow;
+package lol.wilkyy.matoCore.utils;
 
 import me.neznamy.tab.api.TabAPI;
 import me.neznamy.tab.api.TabPlayer;
 import me.neznamy.tab.api.nametag.NameTagManager;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.ComponentIteratorType;
 import net.kyori.adventure.text.format.NamedTextColor;
-import net.kyori.adventure.text.format.TextColor;
-import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
-import net.luckperms.api.LuckPermsProvider;
-import net.luckperms.api.model.user.User;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
 /**
- * Gives a glow the colour of the player's rank, or the nearest of the sixteen that Minecraft has for glows. A glow takes
- * the colour of the name above the player, and TAB owns those names: so the name has the colour too while it glows.
- * Without TAB or LuckPerms glows are white, and on Ruudukkotaisto too: it sets those names all the time, for its teams.
+ * The colour of the name above a player, one of the sixteen that Minecraft has for it. A glow has the same colour.
+ * TAB owns those names, so nothing happens without it. Nor on Ruudukkotaisto: it sets those names all the time, for its teams.
  */
-final class GlowColor {
+public final class NameTagColor {
 
-    private GlowColor() {
+    private NameTagColor() {
     }
 
-    /** Safe to call again and again: TAB loads players a moment after they join, and forgets this when it reloads. */
-    static void show(Player player) {
-        if (Bukkit.getPluginManager().isPluginEnabled("TAB") && Bukkit.getPluginManager().isPluginEnabled("LuckPerms")
-                && !Bukkit.getPluginManager().isPluginEnabled("ruudukkotaisto")) {
-            NamedTextColor color = Rank.color(player);
-            if (color == null) {
-                Tab.remove(player);
-            } else {
-                Tab.show(player, color);
-            }
+    /**
+     * {@code color} null: back to normal. Safe to call again and again: TAB loads players a moment after they join, and
+     * forgets this when it reloads.
+     */
+    public static void set(Player player, NamedTextColor color) {
+        if (!Bukkit.getPluginManager().isPluginEnabled("TAB") || Bukkit.getPluginManager().isPluginEnabled("ruudukkotaisto")) {
+            return;
         }
-    }
-
-    static void remove(Player player) {
-        if (Bukkit.getPluginManager().isPluginEnabled("TAB")) {
+        if (color == null) {
             Tab.remove(player);
+        } else {
+            Tab.show(player, color);
         }
     }
 
-    /** On its own, so the server never looks for LuckPerms' classes when LuckPerms isn't there. */
-    private static final class Rank {
-
-        /** The last colour in the prefix. Null when it has none. */
-        static NamedTextColor color(Player player) {
-            User user = LuckPermsProvider.get().getUserManager().getUser(player.getUniqueId());
-            String prefix = user == null ? null : user.getCachedData().getMetaData().getPrefix();
-            TextColor last = null;
-            if (prefix != null) {
-                for (Component part : MiniMessage.miniMessage().deserialize(prefix).iterable(ComponentIteratorType.DEPTH_FIRST)) {
-                    last = part.color() == null ? last : part.color();
-                }
-            }
-            return last == null ? null : NamedTextColor.nearestTo(last);
-        }
-    }
-
-    /** On its own, as above. */
+    /** On its own, so the server never looks for TAB's classes when TAB isn't there. */
     private static final class Tab {
 
         static void show(Player player, NamedTextColor color) {

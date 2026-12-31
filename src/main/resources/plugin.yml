@@ -5,7 +5,7 @@ main: lol.wilkyy.matoCore.MatoCore
 api-version: '26.3'
 load: POSTWORLD
 # The games and MatoHub use its 1.8 combat and trims, so they start after it.
-softdepend: [ TAB, LuckPerms, PlaceholderAPI ]
+softdepend: [ TAB, LuckPerms, PlaceholderAPI, GrimAC ]
 
 authors: [ wilkyy ]
 

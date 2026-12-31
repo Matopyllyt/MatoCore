@@ -20,6 +20,8 @@ dependencies {
     compileOnly("maven.modrinth:tab-was-taken:6.3.0") { isTransitive = false }
     // For the playtime leaderboard in holograms. Optional at runtime.
     compileOnly("me.clip:placeholderapi:2.12.3") { isTransitive = false }
+    // Its alerts go to the proxy. Optional at runtime. "UEIlekWV" is Modrinth's id for 2.3.75-d8d7b37 on Paper.
+    compileOnly("maven.modrinth:grimac:UEIlekWV") { isTransitive = false }
 }
 
 java {

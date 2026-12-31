@@ -3,6 +3,7 @@ package lol.wilkyy.matoCore;
 import io.papermc.paper.command.brigadier.Commands;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import lol.wilkyy.matoCore.achievements.Achievements;
+import lol.wilkyy.matoCore.afk.Afk;
 import lol.wilkyy.matoCore.combat.OldCombat;
 import lol.wilkyy.matoCore.commands.AchievementsCommand;
 import lol.wilkyy.matoCore.commands.BackCommand;
@@ -27,6 +28,7 @@ import lol.wilkyy.matoCore.joins.JoinMessages;
 import lol.wilkyy.matoCore.levels.Levels;
 import lol.wilkyy.matoCore.playtime.PlaytimeTop;
 import lol.wilkyy.matoCore.settings.Settings;
+import lol.wilkyy.matoCore.staff.GrimAlerts;
 import lol.wilkyy.matoCore.trims.Trims;
 import lol.wilkyy.matoCore.utils.MatopyllyMenu;
 import lol.wilkyy.matoCore.utils.Msg;
@@ -62,13 +64,15 @@ public final class MatoCore extends JavaPlugin implements Listener {
         new FriendMenus(this, menus, settings);
         oldCombat = new OldCombat(this);
         glow = new Glow(this, settings);
+        Afk afk = new Afk(this, glow::update);
         levels = new Levels(this);
         PlaytimeTop playtimeTop = new PlaytimeTop(this);
+        GrimAlerts.start(this);
         if (getServer().getPluginManager().isPluginEnabled("PlaceholderAPI")) {
             new Placeholders(playtimeTop).register();
         }
         for (Listener listener : new Listener[]{this, menus, settings, back, invsee, joins, vanish, forcefield,
-                achievements, oldCombat, glow, levels, new Trims(this, menus)}) {
+                achievements, oldCombat, glow, afk, levels, new Trims(this, menus)}) {
             getServer().getPluginManager().registerEvents(listener, this);
         }
 

@@ -1,8 +1,11 @@
 package lol.wilkyy.matoCore.glow;
 
+import lol.wilkyy.matoCore.afk.Afk;
 import lol.wilkyy.matoCore.settings.Setting;
 import lol.wilkyy.matoCore.settings.Settings;
 import lol.wilkyy.matoCore.utils.Msg;
+import lol.wilkyy.matoCore.utils.NameTagColor;
+import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.NamespacedKey;
@@ -96,19 +99,27 @@ public final class Glow implements Listener {
         Bukkit.getOnlinePlayers().forEach(this::update);
     }
 
-    private void update(Player player) {
+    /** Call it also when something that changes the colour does, such as {@link Afk}. */
+    public void update(Player player) {
         // The outline shows an invisible player too, and spectators
         if (on && isVip(player) && Setting.GLOW.isOn(player) && !player.isInvisible() && player.getGameMode() != GameMode.SPECTATOR) {
             if (!player.isGlowing()) {
                 player.setGlowing(true);
                 player.getPersistentDataContainer().set(ours, PersistentDataType.BYTE, (byte) 1);
             }
-            if (player.getPersistentDataContainer().has(ours)) {
-                GlowColor.show(player);
-            }
         } else {
             remove(player);
         }
+        NameTagColor.set(player, nameColor(player));
+    }
+
+    /** Grey for someone who is AFK, their glow too. But a glow that isn't ours can mean something, as a bounty does. */
+    private NamedTextColor nameColor(Player player) {
+        boolean isOurs = player.getPersistentDataContainer().has(ours);
+        if (Afk.isAfk(player.getUniqueId()) && (isOurs || !player.isGlowing())) {
+            return NamedTextColor.GRAY;
+        }
+        return isOurs ? RankColor.of(player) : null;
     }
 
     /** Leaves a glow that someone else gave. */
@@ -116,7 +127,6 @@ public final class Glow implements Listener {
         if (player.getPersistentDataContainer().has(ours)) {
             player.getPersistentDataContainer().remove(ours);
             player.setGlowing(false);
-            GlowColor.remove(player);
         }
     }
 

@@ -12,6 +12,9 @@ games: {}
 # with /glow. Keep it off on Kusitaisto: there a glow means a bounty.
 vip-glow: false
 
+# A player who does nothing for longer than this is AFK, and their name is grey until they do something. 0: never.
+afk-minutes: 3
+
 # Levels, the same on the whole network. The experience is in the shared database, and what a player does for it is in
 # each game's own plugin. These should be the same on every server, or a player's level changes when they switch.
 # highest: the last level. first: the experience that level 2 takes. more: how much more each level takes than the one before.
@@ -89,6 +92,8 @@ messages:
   vanish-boss-bar: "<#FFFFFF><sprite:gui:mob_effect/invisibility> Olet piilossa <sprite:gui:mob_effect/invisibility>"
   # Comes after the name in the player list. Only vanished players and staff see it.
   tab-vanished: " <#9A9A9A>Piilossa</#9A9A9A>"
+  # The name in the player list while the player is AFK. The rank before it stays as it is.
+  tab-afk: "<#9A9A9A><name></#9A9A9A>"
   staff-joined: "<#D4D4D4><#FF7780>ꜱᴛᴀꜰꜰ</#FF7780> <#FFFFFF><player></#FFFFFF> liittyi piilossa."
   staff-left: "<#D4D4D4><#FF7780>ꜱᴛᴀꜰꜰ</#FF7780> <#FFFFFF><player></#FFFFFF> poistui piilossa."
 
