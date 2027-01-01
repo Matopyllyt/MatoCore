@@ -34,7 +34,7 @@ public final class NameTagColor {
     }
 
     /** On its own, so the server never looks for TAB's classes when TAB isn't there. */
-    private static final class Tab {
+    static final class Tab {
 
         static void show(Player player, NamedTextColor color) {
             NameTagManager names = TabAPI.getInstance().getNameTagManager();
@@ -60,7 +60,7 @@ public final class NameTagColor {
         }
 
         /** {@code names} is null when name tags are off in TAB's config. */
-        private static boolean isReady(NameTagManager names, TabPlayer tabPlayer) {
+        static boolean isReady(NameTagManager names, TabPlayer tabPlayer) {
             if (names == null || tabPlayer == null || !tabPlayer.isLoaded()) {
                 return false;
             }
@@ -72,7 +72,7 @@ public final class NameTagColor {
         }
 
         /** Not when another plugin has given the player a prefix. */
-        private static boolean isOurs(NameTagManager names, TabPlayer tabPlayer) {
+        static boolean isOurs(NameTagManager names, TabPlayer tabPlayer) {
             String now = names.getCustomPrefix(tabPlayer);
             String original = names.getOriginalRawPrefix(tabPlayer);
             return now != null && now.startsWith(original) && now.substring(original.length()).matches("&[0-9a-f]");

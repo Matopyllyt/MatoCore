@@ -6,6 +6,7 @@ import lol.wilkyy.matoCore.achievements.Achievements;
 import lol.wilkyy.matoCore.afk.Afk;
 import lol.wilkyy.matoCore.combat.OldCombat;
 import lol.wilkyy.matoCore.commands.AchievementsCommand;
+import lol.wilkyy.matoCore.commands.AttributeCommands;
 import lol.wilkyy.matoCore.commands.BackCommand;
 import lol.wilkyy.matoCore.commands.CenterCommand;
 import lol.wilkyy.matoCore.commands.ForcefieldCommand;
@@ -26,6 +27,7 @@ import lol.wilkyy.matoCore.friends.FriendMenus;
 import lol.wilkyy.matoCore.glow.Glow;
 import lol.wilkyy.matoCore.joins.JoinMessages;
 import lol.wilkyy.matoCore.levels.Levels;
+import lol.wilkyy.matoCore.nametags.NameTags;
 import lol.wilkyy.matoCore.playtime.PlaytimeTop;
 import lol.wilkyy.matoCore.settings.Settings;
 import lol.wilkyy.matoCore.staff.GrimAlerts;
@@ -45,6 +47,7 @@ public final class MatoCore extends JavaPlugin implements Listener {
     private OldCombat oldCombat;
     private Glow glow;
     private Levels levels;
+    private NameTags nameTags;
     private MatopyllyMenu.Host menus;
 
     @Override
@@ -66,19 +69,21 @@ public final class MatoCore extends JavaPlugin implements Listener {
         glow = new Glow(this, settings);
         Afk afk = new Afk(this, glow::update);
         levels = new Levels(this);
+        nameTags = new NameTags(this);
         PlaytimeTop playtimeTop = new PlaytimeTop(this);
         GrimAlerts.start(this);
         if (getServer().getPluginManager().isPluginEnabled("PlaceholderAPI")) {
             new Placeholders(playtimeTop).register();
         }
         for (Listener listener : new Listener[]{this, menus, settings, back, invsee, joins, vanish, forcefield,
-                achievements, oldCombat, glow, afk, levels, new Trims(this, menus)}) {
+                achievements, oldCombat, glow, afk, levels, nameTags, new Trims(this, menus)}) {
             getServer().getPluginManager().registerEvents(listener, this);
         }
 
         getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> {
             Commands registrar = event.registrar();
             SpeedCommand.register(registrar);
+            AttributeCommands.register(registrar);
             GamemodeCommands.register(registrar);
             GiveCommand.register(registrar);
             TpCommand.register(registrar);
@@ -112,6 +117,9 @@ public final class MatoCore extends JavaPlugin implements Listener {
         }
         if (glow != null) {
             glow.stop();
+        }
+        if (nameTags != null) {
+            nameTags.stop();
         }
         if (levels != null) {
             levels.stop();

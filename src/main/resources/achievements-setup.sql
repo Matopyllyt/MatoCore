@@ -30,7 +30,7 @@ CREATE TABLE IF NOT EXISTS matocore_achievements (
 ) DEFAULT CHARSET = utf8mb4;
 
 INSERT IGNORE INTO matocore_achievements (id, category, position, icon, title, description, ranks, joined_before) VALUES
-  ('staff', 'special', 1, 'mace', 'Ylläpitäjä', 'Kuulu ylläpitoon', 'siivooja,jumala', NULL),
-  ('media', 'special', 2, 'jukebox', 'Media', 'Hanki Feimi-arvo', 'feimi', NULL),
-  ('supporter', 'special', 3, 'heart_of_the_sea', 'Tukija', 'Hanki Mato- tai Matopylly-arvo', 'mato,matopylly', NULL),
+  ('staff', 'special', 1, 'mace', 'Ylläpitäjä', 'Kuulu ylläpitoon', 'virveli,kalastaja', NULL),
+  ('media', 'special', 2, 'jukebox', 'Media', 'Hanki Kiilto-arvo', 'kiilto', NULL),
+  ('supporter', 'special', 3, 'heart_of_the_sea', 'Tukija', 'Hanki Mato- tai Liero-arvo', 'mato,liero', NULL),
   ('beta-tester', 'special', 4, 'brush', 'Betatestaaja', 'Liity palvelimelle ennen vuotta 2027', NULL, '2027-01-01');

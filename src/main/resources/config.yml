@@ -50,6 +50,16 @@ messages:
   speed-fly: "<#D4D4D4><#62E36A>✔</#62E36A> Lentonopeutesi on nyt <#FFFFFF><speed></#FFFFFF>."
   speed-fly-for: "<#D4D4D4><#62E36A>✔</#62E36A> Pelaajan <#FFFFFF><player></#FFFFFF> lentonopeus on nyt <#FFFFFF><speed></#FFFFFF>."
 
+  # 1 is normal. A "reach" line has the distance in blocks.
+  scale: "<#D4D4D4><#62E36A>✔</#62E36A> Kokosi on nyt <#FFFFFF><number></#FFFFFF>."
+  scale-for: "<#D4D4D4><#62E36A>✔</#62E36A> Pelaajan <#FFFFFF><player></#FFFFFF> koko on nyt <#FFFFFF><number></#FFFFFF>."
+  gravity: "<#D4D4D4><#62E36A>✔</#62E36A> Painovoimasi on nyt <#FFFFFF><number></#FFFFFF>."
+  gravity-for: "<#D4D4D4><#62E36A>✔</#62E36A> Pelaajan <#FFFFFF><player></#FFFFFF> painovoima on nyt <#FFFFFF><number></#FFFFFF>."
+  reach: "<#D4D4D4><#62E36A>✔</#62E36A> Yllät nyt <#FFFFFF><blocks></#FFFFFF> kuution päähän."
+  reach-for: "<#D4D4D4><#62E36A>✔</#62E36A> Pelaaja <#FFFFFF><player></#FFFFFF> yltää nyt <#FFFFFF><blocks></#FFFFFF> kuution päähän."
+  reach-normal: "<#D4D4D4><#62E36A>✔</#62E36A> Yllät nyt <#FFFFFF>normaalin matkan</#FFFFFF> päähän."
+  reach-normal-for: "<#D4D4D4><#62E36A>✔</#62E36A> Pelaaja <#FFFFFF><player></#FFFFFF> yltää nyt <#FFFFFF>normaalin matkan</#FFFFFF> päähän."
+
   fly-on: "<#D4D4D4><#62E36A>✔</#62E36A> Lentäminen on nyt <#FFFFFF>päällä</#FFFFFF>."
   fly-on-for: "<#D4D4D4><#62E36A>✔</#62E36A> Pelaajan <#FFFFFF><player></#FFFFFF> lentäminen on nyt <#FFFFFF>päällä</#FFFFFF>."
   fly-off: "<#D4D4D4><#62E36A>✔</#62E36A> Lentäminen on nyt <#FFFFFF>pois päältä</#FFFFFF>."

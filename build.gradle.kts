@@ -22,6 +22,8 @@ dependencies {
     compileOnly("me.clip:placeholderapi:2.12.3") { isTransitive = false }
     // Its alerts go to the proxy. Optional at runtime. "UEIlekWV" is Modrinth's id for 2.3.75-d8d7b37 on Paper.
     compileOnly("maven.modrinth:grimac:UEIlekWV") { isTransitive = false }
+    // Its icons go above the players' names. Optional at runtime. "5OqsnSs7" is Modrinth's id for 2.6.25 on Paper.
+    compileOnly("maven.modrinth:simple-voice-chat:5OqsnSs7") { isTransitive = false }
 }
 
 java {
